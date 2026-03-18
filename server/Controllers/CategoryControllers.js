@@ -121,35 +121,6 @@ const getAllCategories = async (req, res) => {
     }
 };
 
-// Get Single Category
-// const getCategoryById = async (req, res) => {
-//     try {
-//         const category = await Category.findOne({ slug: req.params.slug })
-//             .populate('subjects', 'name')
-//             .populate('chapters', 'name')
-//             .populate('topics', 'name slug');
-
-//         if (!category) {
-//             return res.status(404).send({
-//                 success: false,
-//                 message: 'Category not found',
-//             });
-//         }
-
-//         res.status(200).send({
-//             success: true,
-//             message: 'Successfully Get single category',
-//             category,
-//         });
-//     } catch (error) {
-//         console.log(error);
-//         res.status(500).send({
-//             success: false,
-//             error,
-//             message: 'Error while getting category',
-//         });
-//     }
-// };
 
 // Get Single Category
 const getCategoryById = async (req, res) => {
@@ -157,22 +128,22 @@ const getCategoryById = async (req, res) => {
         const category = await Category.findOne({ slug: req.params.slug })
             .populate({
                 path: 'subjects',
-                select: 'name _id', // Include _id
+                select: 'name _id icon',
             })
             .populate({
                 path: 'chapters',
-                select: 'name _id subject', // Include _id and subject
+                select: 'name _id subject',
                 populate: {
                     path: 'subject',
-                    select: '_id', // Populate subject's _id
+                    select: '_id',
                 },
             })
             .populate({
                 path: 'topics',
-                select: 'name slug _id chapter', // Include _id and chapter
+                select: 'name slug _id chapter',
                 populate: {
                     path: 'chapter',
-                    select: '_id', // Populate chapter's _id
+                    select: '_id',
                 },
             });
 

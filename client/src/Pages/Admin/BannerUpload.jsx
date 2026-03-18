@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import Layout from '../../Components/Layout'
+import Layout from '../../Components/Layout';
+import '../../Styles/PageStyles/CreateCategory.css';
 import { toast } from "react-hot-toast";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const BannerUpload = () => {
 
@@ -24,7 +26,7 @@ const BannerUpload = () => {
         formData.append('bannerImage', selectedImage);
 
         try {
-            await axios.post('http://localhost:5000/api/v1/banner/upload', formData, {
+            await axios.post(`${API_URL}/api/v1/banner/upload`, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
             });
             toast.success("Banner uploaded successfully!");

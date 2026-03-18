@@ -1,15 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import Layout from '../../Components/Layout';
+import '../../Styles/PageStyles/CreateCategory.css';
 import { FaRegEdit } from "react-icons/fa";
 import { FaRegTrashCan } from "react-icons/fa6";
 import axios from 'axios';
 import { toast } from "react-hot-toast";
 import { Modal } from "antd";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const Subject = () => {
   const [name, setName] = useState("");
+  const [icon, setIcon] = useState("");
   const [subject, setsubject] = useState([]);
   const [updatedName, setUpdatedName] = useState("");
+  const [updatedIcon, setUpdatedIcon] = useState("");
   const [visible, setVisible] = useState(false);
   const [selected, setSelected] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -31,12 +35,14 @@ const Subject = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await axios.post("http://localhost:5000/api/v1/subject/create-subject", {
+      const { data } = await axios.post(`${API_URL}/api/v1/subject/create-subject`, {
         name,
+        icon: icon || '📘',
       });
       if (data?.success) {
         toast.success(`${name} is successfully added`);
         setName("");
+        setIcon("");
         await getAllsubject();
       } else {
         toast.error(data.message);
@@ -50,7 +56,7 @@ const Subject = () => {
   // Get all subject
   const getAllsubject = async (req, res) => {
     try {
-      const { data } = await axios.get("http://localhost:5000/api/v1/subject/get-subject");
+      const { data } = await axios.get(`${API_URL}/api/v1/subject/get-subject`);
       if (data?.success) {
         setsubject(data.subject);
       }
@@ -70,8 +76,8 @@ const Subject = () => {
     if (!selected) return toast.error("No subject selected");
     try {
       const { data } = await axios.put(
-        `http://localhost:5000/api/v1/subject/update-subject/${selected._id}`,
-        { name: updatedName }
+        `${API_URL}/api/v1/subject/update-subject/${selected._id}`,
+        { name: updatedName, icon: updatedIcon }
       );
       if (data?.success) {
         toast.success(`${updatedName} is updated`);
@@ -92,7 +98,7 @@ const Subject = () => {
   const handleDelete = async (id) => {
     try {
       const { data } = await axios.delete(
-        `http://localhost:5000/api/v1/subject/delete-subject/${id}`
+        `${API_URL}/api/v1/subject/delete-subject/${id}`
       );
       if (data.success) {
         toast.success(`Subject is deleted`);
@@ -117,6 +123,10 @@ const Subject = () => {
                 <label>Name: </label>
                 <input type='text' value={name} onChange={(e) => setName(e.target.value)} />
               </div>
+              <div className='FormFieldContainer2'>
+                <label>Icon (emoji): </label>
+                <input type='text' value={icon} onChange={(e) => setIcon(e.target.value)} placeholder='📘' style={{ maxWidth: '80px', textAlign: 'center', fontSize: '1.25rem' }} />
+              </div>
             </div>
             <button type='submit' className='btn'>Add Subject</button>
           </form>
@@ -128,6 +138,7 @@ const Subject = () => {
         <thead>
           <tr>
             <th>ID</th>
+            <th>Icon</th>
             <th>Name</th>
             <th>Actions</th>
           </tr>
@@ -136,11 +147,13 @@ const Subject = () => {
           {currentsubject.map((subject) => (
             <tr key={subject._id}>
               <td>{subject._id}</td>
+              <td style={{ fontSize: '1.3rem' }}>{subject.icon || '📘'}</td>
               <td>{subject.name}</td>
               <td className="actions">
                 <div onClick={() => {
                   setVisible(true);
                   setUpdatedName(subject.name);
+                  setUpdatedIcon(subject.icon || '📘');
                   setSelected(subject);
                 }} className='actionBtn'>
                   <FaRegEdit />
@@ -153,8 +166,8 @@ const Subject = () => {
           ))}
         </tbody>
       </table>
-        
-         {/* Pagination and Entries */}
+
+      {/* Pagination and Entries */}
       <div className='tfootcontainer'>
         <div className='tablePagination'>
           <button
@@ -185,31 +198,42 @@ const Subject = () => {
         </div>
       </div>
 
-       {/* Update Model */}
-       <Modal
-              onCancel={() => setVisible(false)}
-              footer={null}
-              visible={visible}
-            >
-              <form onSubmit={handleUpdate}>
-        <div className="mb-3 mt-2">
-          <h4 className="mb-4 text-center">Update Subject</h4>
-          <input
-            type="text"
-            className="form-control"
-            placeholder="Enter new category"
-            value={updatedName}
-            onChange={(e) => setUpdatedName(e.target.value)}
-          />
-        </div>
-        <div className="mb-3 ">
-          <button type="submit" className="btn blue-btn ">
-            Update Subject
-          </button>
-        </div>
-      </form>
+      {/* Update Model */}
+      <Modal
+        onCancel={() => setVisible(false)}
+        footer={null}
+        visible={visible}
+      >
+        <form onSubmit={handleUpdate}>
+          <div className="mb-3 mt-2">
+            <h4 className="mb-4 text-center">Update Subject</h4>
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Enter new category"
+              value={updatedName}
+              onChange={(e) => setUpdatedName(e.target.value)}
+            />
+          </div>
+          <div className="mb-3">
+            <label className="mb-1">Icon (emoji):</label>
+            <input
+              type="text"
+              className="form-control"
+              placeholder="📘"
+              value={updatedIcon}
+              onChange={(e) => setUpdatedIcon(e.target.value)}
+              style={{ maxWidth: '80px', textAlign: 'center', fontSize: '1.25rem' }}
+            />
+          </div>
+          <div className="mb-3 ">
+            <button type="submit" className="btn blue-btn ">
+              Update Subject
+            </button>
+          </div>
+        </form>
 
-            </Modal>
+      </Modal>
 
     </Layout>
   );

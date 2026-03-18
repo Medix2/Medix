@@ -1,308 +1,529 @@
-.InvoiceTopBtns{
+/* ========================================================================
+   ADMIN PANEL — PREMIUM DARK-FIRST UI  (v2 — Modernized)
+   Matches ManageFlashcards quality across ALL admin pages
+   ======================================================================== */
+
+/* ---- Invoice Top Buttons ---- */
+.InvoiceTopBtns {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 30px;
-}
-.InvoiceTopBtns button{
-    background-color: #f1f1f1;
-    color: #333;
-    font-size: var(--text-size);
-    padding: 5px 20px;
-    border: none;
-    outline: none;
-    border-radius: 5px;
-}
-.InvoiceTopBtns button:hover, 
-.InvoiceTopBtns button:active {
-    background-color: #e4e4e4;
+    margin-bottom: 24px;
+    gap: 12px;
 }
 
-.leftBtns , .rightBtns{
-    background-color: #f1f1f1;
-    border: solid 1px #e0e0e0;
-    border-radius: 10px;
+.InvoiceTopBtns button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.22s ease;
 }
-/* content Area */
-.contentArea{
-    background-color: #f1f1f1;
-    border: solid 1px #e0e0e0;
+
+.InvoiceTopBtns button:first-child {
+    background: linear-gradient(135deg, #f43f5e, #8b5cf6);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.25);
+}
+
+.InvoiceTopBtns button:first-child:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(244, 63, 94, 0.4);
+}
+
+/* ========================================================================
+   CONTENT AREA — Neon-Glow Card
+   ======================================================================== */
+.contentArea {
+    background: #060a17;
+    border: 1px solid rgba(244, 63, 94, 0.18);
     border-radius: 20px;
-    padding: 20px;
-    margin-top: 20px;
+    padding: 28px 32px;
+    margin-top: 24px;
+    box-shadow:
+        0 0 8px rgba(0, 0, 0, 0.3),
+        0 0 12px rgba(244, 63, 94, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    transition: all 0.28s cubic-bezier(.4,0,.2,1);
+    animation: adminNeonPulse 3s ease-in-out infinite;
 }
-.InvoiceTopDetails{
+
+@keyframes adminNeonPulse {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.3), 0 0 12px rgba(244, 63, 94, 0.05);
+        border-color: rgba(244, 63, 94, 0.15);
+    }
+    50% {
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3), 0 0 24px rgba(244, 63, 94, 0.12);
+        border-color: rgba(244, 63, 94, 0.35);
+    }
+}
+
+.contentArea::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, #f43f5e, #8b5cf6);
+    border-radius: 21px;
+    opacity: 0;
+    filter: blur(20px);
+    transition: opacity 0.5s;
+    z-index: -1;
+}
+
+.contentArea:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(244, 63, 94, 0.08);
+}
+
+.contentArea:hover::before {
+    opacity: 0.12;
+}
+
+/* ---- Invoice Details ---- */
+.InvoiceTopDetails {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin: 20px 0;
 }
-.rightDetails{
+
+.rightDetails {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-}
-.FormFieldContainer label {
-    margin-right: 10px;
+    gap: 8px;
+    color: #9ca3af;
+    font-weight: 500;
 }
 
-input , select , textarea{
-    border: solid 1px #2a2a2a;
+/* ========================================================================
+   ADMIN INPUTS — Modern Glass Fields (scoped to admin containers)
+   ======================================================================== */
+.contentArea input,
+.contentArea select,
+.contentArea textarea,
+.popup-content input,
+.popup-content select,
+.popup-content textarea,
+.ant-modal-content input,
+.ant-modal-content select,
+.ant-modal-content textarea,
+.manageTestsSearchBar input,
+.InvoiceTopBtns select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #0c1024;
+    background-image: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
     outline: none;
-    padding: 6px;
-    border-radius: 8px;
+    padding: 12px 16px;
+    border-radius: 12px;
     margin-right: 8px;
-    font-family: var(--text-font);
-    font-size: var(--label-size);
-    color: var(--text-color);
-}
-.bwFormHeadings{
-    font-family: var(--sub-heading-font);
-    font-size: var(--sub-heading);
-    color: var(--heading-color);
-}
-.bwFormText{
-    font-family: var(--text-font);
-    color: var(--linkSentence-color);
-}
-.textFormContainer{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 40px 0 20px 0;
+    font-family: var(--font-body, var(--text-font));
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    box-sizing: border-box;
 }
 
-.FormFieldContainer2{
-    display: flex;
-    flex-direction: column;
-    width: 48%;
-}
-.FormFieldContainer2  {
-    margin-bottom: 15px;
-}
-.sameCustomerDetailsFormContainer, .differentCustomerDetailsFormContainer{
- display: flex;
- flex-wrap: wrap;
- justify-content: space-between;
- align-items: center;
-}
-.textFormContainer2{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 20px 0 20px 0;
+.contentArea input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
 }
 
-.ProductTable {
+.contentArea input:focus,
+.contentArea select:focus,
+.contentArea textarea:focus,
+.popup-content input:focus,
+.popup-content select:focus,
+.popup-content textarea:focus,
+.ant-modal-content input:focus,
+.ant-modal-content select:focus,
+.ant-modal-content textarea:focus {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12), 0 0 16px rgba(244, 63, 94, 0.06);
+    background-color: #0d1128;
+}
+
+.contentArea input::placeholder,
+.contentArea textarea::placeholder,
+.popup-content input::placeholder,
+.popup-content textarea::placeholder,
+.ant-modal-content input::placeholder,
+.ant-modal-content textarea::placeholder {
+    color: #4b5563;
+}
+
+/* ---- Select dropdown arrow ---- */
+.contentArea select,
+.popup-content select,
+.ant-modal-content select,
+.InvoiceTopBtns select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px;
+    padding-right: 34px;
+    cursor: pointer;
+}
+
+.contentArea select:focus,
+.popup-content select:focus,
+.ant-modal-content select:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f43f5e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+}
+
+.contentArea select[multiple] {
+    background-image: none;
+    padding-right: 16px;
+}
+
+.contentArea select option,
+.popup-content select option,
+.ant-modal-content select option {
+    background: #0a0e1a;
+    color: #e2e8f0;
+    padding: 10px;
+}
+
+/* ========================================================================
+   HEADINGS — Gradient Text (Enhanced)
+   ======================================================================== */
+.bwFormHeadings {
+    font-family: var(--font-heading, var(--sub-heading-font));
+    font-size: 1.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f43f5e, #ec4899, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bwFormText {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+/* ========================================================================
+   FORM FIELD CONTAINERS (Enhanced spacing + labels)
+   ======================================================================== */
+.FormFieldContainer2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.FormFieldContainer2 label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.FormFieldContainer2 input,
+.FormFieldContainer2 select,
+.FormFieldContainer2 textarea {
     width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0 0 0;
-    font-size: var(--text-size);
-    text-align: center;
-    background-color: #fafafa;
-    border-radius: 10px;
+}
+
+/* ========================================================================
+   BUTTONS — Gradient Pill (Modernized)
+   ======================================================================== */
+.tfootcreate button,
+.CreateAdminBtn,
+.bwFormBtn,
+.btn {
+    padding: 11px 26px;
+    background: linear-gradient(135deg, #f43f5e, #8b5cf6);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.25);
+    letter-spacing: 0.02em;
+    position: relative;
     overflow: hidden;
 }
 
-.ProductTable th, .ProductTable td {
-    padding: 10px 15px;
+.tfootcreate button::after,
+.CreateAdminBtn::after,
+.bwFormBtn::after,
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
 }
 
-.ProductTable th, tfoot {
-    background-color: #ffffff;
-    border-bottom: 2px solid var(--heading-color);
-    font-weight: bold;
-    color: #333;
+.tfootcreate button:hover,
+.CreateAdminBtn:hover,
+.bwFormBtn:hover,
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(244, 63, 94, 0.35);
 }
 
-.ProductTable th:first-child {
-    border-top-left-radius: 10px;
+.tfootcreate button:hover::after,
+.CreateAdminBtn:hover::after,
+.bwFormBtn:hover::after,
+.btn:hover::after {
+    opacity: 1;
 }
 
-.ProductTable th:last-child {
-    border-top-right-radius: 10px;
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
-.ProductTable tr {
-    border-bottom: 1px solid #ddd;
+.btn.blue-btn {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
 }
 
-.ProductTable tr:hover {
-    background-color: #f1f1f1;
+.btn.blue-btn:hover {
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
 }
 
-.ProductTable td {
-    color: #333;
-}
-
-.ProductTable td:first-child, .ProductTable th:first-child {
-    border-left: none;
-}
-
-.ProductTable td:last-child, .ProductTable th:last-child {
-    border-right: none;
-}
- .tfoot {
-    background-color: #ffffff;
-    border-radius: 0 0 12px 12px;
-    border-top: 2px solid var(--heading-color);
+.tfootcreate {
+    margin-top: 24px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 15px 15px 0 15px;
-    font-size: var(--label-size);
-}
-.ProductRemoveBtn{
-    background-color: var(--linkSentence-color);
-    border: none;
-    padding: 5px 10px;
-    border-radius: 5px;
-}
-.InvoiceTotalsText{
-    font-family: var(--text-font);
-    font-size: var(--text-size);
-    color: var(--heading-color);
-}
-.InvoiceTotalsContainer{
-    display: flex;
-    justify-content: space-between;
-    padding: 20px 50px;
+    gap: 10px;
 }
 
-/* Preview tab  */
-.brandDetailsContainer{
+/* ========================================================================
+   PREVIEW IMAGE
+   ======================================================================== */
+.preview-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(244, 63, 94, 0.2);
+}
+
+.brandDetailsContainer {
     display: flex;
     justify-content: space-between;
-    /* align-items: center; */
 }
+
 .brandDetailsContainer img {
     width: 50%;
+    border-radius: 12px;
 }
-.BrandTextContainer{
+
+.BrandTextContainer {
     text-align: right;
 }
+
 .BrandTextContainer h4 {
-    font-size: var(--sub-heading);
+    font-size: 1.15rem;
     margin-bottom: 20px;
+    color: #f9fafb;
+    font-weight: 700;
 }
+
 .BrandTextContainer p {
-    margin-bottom: 0px;
+    margin-bottom: 0;
+    color: #9ca3af;
+    font-size: 0.85rem;
 }
-.InvoiceCreationDetails{
+
+.InvoiceCreationDetails {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px;
-    background-color: #fff;
-    border-top: solid 3px var(--linkSentence-color);
-    border-bottom: solid 3px var(--heading-color);
-    margin: 30px 0;
-    border-radius: 10px;
+    padding: 14px 18px;
+    background: rgba(244, 63, 94, 0.06);
+    border: 1px solid rgba(244, 63, 94, 0.15);
+    margin: 24px 0;
+    border-radius: 12px;
 }
+
 .InvoiceCreationDetails p {
     margin-bottom: 0;
-}
-.CustomerTextContainer{
-    text-align: left;
-}
-.CustomerTextContainer2{
-    text-align: right;
-}
-.CustomerTextContainer h4 , .CustomerTextContainer2 h4{
-    font-size: var(--sub-heading);
-    font-family: var(--sub-heading-font);
-    color: black;
-}
-.CustomerTextContainer p, .CustomerTextContainer2 p{
-    margin-bottom: 5px;
+    color: #d1d5db;
+    font-size: 0.85rem;
 }
 
-
+/* ========================================================================
+   POPUP / MODAL — Frosted Glass (Enhanced)
+   ======================================================================== */
 .popup-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
-  }
-  
-  .popup-content {
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
+}
+
+.popup-content {
+    background: #0a0e1a;
+    padding: 28px;
+    border-radius: 20px;
     width: 500px;
     text-align: center;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(244, 63, 94, 0.25);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(244, 63, 94, 0.08);
     position: relative;
-  }
-  
-  .popup-content h5 {
-    margin: 0 0 30px;
-  }
-  
-  .popup-content input {
-    margin: 0 0 30px;
-  }
-  
-  .close-popup-btn {
-    padding: 2px 8px;
-    font-size: 14px;
+    animation: modalSlideIn 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.popup-content h5 {
+    margin: 0 0 24px;
+    color: #f9fafb;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.popup-content input {
+    margin: 0 0 24px;
+}
+
+.close-popup-btn {
+    padding: 8px 20px;
+    font-size: 0.8rem;
     cursor: pointer;
-    background-color: #ffffff;
-    color: rgb(0, 0, 0);
-    border: solid 1px black;
-    border-radius: 20px;
-    margin-bottom: 20px;
-  }
+    background: rgba(255, 255, 255, 0.06);
+    color: #d1d5db;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
 
+.close-popup-btn:hover {
+    background: rgba(244, 63, 94, 0.12);
+    border-color: rgba(244, 63, 94, 0.3);
+    color: #f9fafb;
+}
 
-  /* ----------------------- */
+.UpdateSaveBtn {
+    padding: 10px 28px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background: linear-gradient(135deg, #f43f5e, #8b5cf6);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
+}
 
-  .UserTable {
+.UpdateSaveBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);
+}
+
+/* ========================================================================
+   USER TABLE — Premium Dark with Rounded Wrap
+   ======================================================================== */
+.UserTable {
     width: 100%;
     border-collapse: collapse;
-    margin: 0px 0 0 0;
-    font-size: var(--text-size);
+    margin: 0;
+    font-size: 0.84rem;
     text-align: left;
-    background-color: #fafafa;
-    border-radius: 10px;
+    background: #060a17;
+    border-radius: 16px;
     overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .UserTable th, .UserTable td {
-    padding: 10px 15px;
+    padding: 14px 18px;
 }
 
-.UserTable th, tfoot {
-    background-color: #f1f1f1;
-    border-bottom: 2px solid var(--heading-color);
-    font-weight: bold;
-    color: #333;
+.UserTable th {
+    background: rgba(244, 63, 94, 0.06);
+    border-bottom: 2px solid rgba(244, 63, 94, 0.12);
+    font-weight: 700;
+    color: #cbd5e1;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: var(--font-heading, var(--sub-heading-font));
+    position: sticky;
+    top: 0;
+    z-index: 1;
 }
 
 .UserTable th:first-child {
-    border-top-left-radius: 10px;
+    border-top-left-radius: 16px;
 }
 
 .UserTable th:last-child {
-    border-top-right-radius: 10px;
+    border-top-right-radius: 16px;
 }
 
 .UserTable tr {
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+    transition: all 0.22s cubic-bezier(.4,0,.2,1);
+}
+
+.UserTable tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
 }
 
 .UserTable tr:hover {
-    background-color: #f1f1f1;
+    background: rgba(244, 63, 94, 0.05) !important;
+    transform: translateX(3px);
 }
 
 .UserTable td {
-    color: #333;
+    color: #d1d5db;
+    font-size: 0.82rem;
+    line-height: 1.5;
 }
 
 .UserTable td:first-child, .UserTable th:first-child {
@@ -313,58 +534,926 @@ input , select , textarea{
     border-right: none;
 }
 
+/* ---- Same for ProductTable ---- */
+.ProductTable {
+    width: 100%;
+    border-collapse: collapse;
+    background: #060a17;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
 
-.UserTable .actions {
+.ProductTable th, .ProductTable td {
+    padding: 14px 18px;
+}
+
+.ProductTable th {
+    background: rgba(244, 63, 94, 0.06);
+    border-bottom: 2px solid rgba(244, 63, 94, 0.12);
+    font-weight: 700;
+    color: #cbd5e1;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.ProductTable tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+    transition: all 0.22s cubic-bezier(.4,0,.2,1);
+}
+
+.ProductTable tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.ProductTable tr:hover {
+    background: rgba(244, 63, 94, 0.05) !important;
+    transform: translateX(3px);
+}
+
+.ProductTable td {
+    color: #d1d5db;
+    font-size: 0.82rem;
+}
+
+/* ========================================================================
+   MANAGE TEST — Search & Sort
+   ======================================================================== */
+.manageTestsSearchBar {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
 }
 
-.UserTable .actions .actionBtn {
-    font-size: 18px;
-    color: #1a1919;
+.manageTestsSearchBar input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #0c1024;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
 }
 
-.actionTrashBtn {
-    font-size: 18px;
-    color: rgb(150, 4, 4);
+.manageTestsSearchBar input:focus {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
 }
+
+.sortBtn, .filterBtn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #f43f5e, #8b5cf6);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+}
+
+.sortBtn:hover, .filterBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);
+}
+
+/* ========================================================================
+   PAGINATION — Pill Buttons (Modernized)
+   ======================================================================== */
 .tfootcontainer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: #f1f1f1;
-    border-top: 2px solid var(--heading-color);
-    font-weight: bold;
-    color: #333;
-    padding: 0px 15px;
-    border-radius: 0 0px 10px 10px;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 14px 0;
 }
 
 .tablePagination {
     display: flex;
     align-items: center;
+    gap: 8px;
 }
 
 .tablePagination span {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 600;
+    min-width: 30px;
+    text-align: center;
+}
+
+.tablePagination .btn {
+    padding: 8px 18px;
+    font-size: 0.78rem;
+    border-radius: 10px;
+}
+
+.entriesPagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #94a3b8;
+    font-size: 0.82rem;
+}
+
+.entriesPagination select {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    min-width: auto;
+}
+
+.leftBtns, .rightBtns {
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.leftBtns:hover, .rightBtns:hover {
+    background: rgba(244, 63, 94, 0.12);
+    border-color: rgba(244, 63, 94, 0.3);
+    color: #f9fafb;
+}
+
+.numberOfPagination {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: #d1d5db;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.numberOfPagination:hover {
+    background: rgba(244, 63, 94, 0.08);
+}
+
+.activePaginationNumber {
+    background: linear-gradient(135deg, #f43f5e, #8b5cf6);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(244, 63, 94, 0.25);
+}
+
+/* ========================================================================
+   PREMIUM CHECKBOXES — Rose Accent (Enhanced)
+   ======================================================================== */
+input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    background: #0c1024;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    flex-shrink: 0;
+    padding: 0;
+    margin: 0;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+input[type="checkbox"]:hover {
+    border-color: rgba(244, 63, 94, 0.5);
+    background: rgba(244, 63, 94, 0.08);
+    box-shadow: 0 0 8px rgba(244, 63, 94, 0.1);
+}
+
+input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    border-color: #f43f5e;
+    box-shadow: 0 0 12px rgba(244, 63, 94, 0.3);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 5px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+    animation: checkPop 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes checkPop {
+    0% { transform: rotate(45deg) scale(0); }
+    60% { transform: rotate(45deg) scale(1.2); }
+    100% { transform: rotate(45deg) scale(1); }
+}
+
+input[type="checkbox"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.15);
+}
+
+/* ========================================================================
+   LABELS (inside contentArea)
+   ======================================================================== */
+.contentArea label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+}
+
+/* ========================================================================
+   INLINE SPINNER
+   ======================================================================== */
+.spinner-border {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-width: 2px;
+    color: #f43f5e !important;
+}
+
+.spinner-border-sm {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-width: 2px;
+}
+
+/* Field-level inline loader */
+.field-loader {
+    display: inline-block;
+    animation: fieldSpin 1s linear infinite;
+    font-size: 0.85rem;
+    color: #f43f5e;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+@keyframes fieldSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Skeleton shimmer placeholder for loading selects */
+.field-skeleton {
+    width: 100%;
+    min-height: 68px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #0c1024 25%, #151b35 50%, #0c1024 75%);
+    background-size: 200% 100%;
+    animation: fieldShimmer 1.5s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.field-skeleton span {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+@keyframes fieldShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ========================================================================
+   PREMIUM SCROLLBARS
+   ======================================================================== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(244, 63, 94, 0.15);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(244, 63, 94, 0.3);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(244, 63, 94, 0.15) transparent;
+}
+
+/* ========================================================================
+   ICON BUTTONS — Pill Shaped (Enhanced)
+   ======================================================================== */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.actionBtn, .actionTrashBtn {
+    cursor: pointer;
+    padding: 7px 14px;
+    border-radius: 10px;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.82rem;
+    border: 1px solid transparent;
+}
+
+.actionBtn {
+    background: rgba(59, 130, 246, 0.08);
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.12);
+}
+
+.actionBtn:hover {
+    background: #3b82f6;
+    color: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+    transform: translateY(-1px) scale(1.05);
+}
+
+.actionTrashBtn {
+    background: rgba(239, 68, 68, 0.08);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.12);
+}
+
+.actionTrashBtn:hover {
+    background: #ef4444;
+    color: #fff;
+    border-color: #ef4444;
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+    transform: translateY(-1px) scale(1.05);
+}
+
+/* ========================================================================
+   ANIMATION UTILITIES
+   ======================================================================== */
+.fade-in {
+    animation: adminFadeIn 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes adminFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================================================
+   ANT DESIGN MODAL OVERRIDES (Dark Glass)
+   ======================================================================== */
+.ant-modal-content {
+    background: #0a0e1a !important;
+    border: 1px solid rgba(244, 63, 94, 0.2) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(244, 63, 94, 0.06) !important;
+    padding: 28px !important;
+}
+
+.ant-modal-header {
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 16px !important;
+}
+
+.ant-modal-title {
+    color: #f9fafb !important;
+    font-weight: 700 !important;
+}
+
+.ant-modal-close {
+    color: #94a3b8 !important;
+    transition: all 0.2s !important;
+}
+
+.ant-modal-close:hover {
+    color: #f43f5e !important;
+}
+
+.ant-modal-mask {
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+}
+
+.ant-modal-content .form-control {
+    background: #0c1024;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    color: #e2e8f0;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    width: 100%;
+}
+
+.ant-modal-content .form-control:focus {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12);
+    outline: none;
+}
+
+.ant-modal-content label {
+    color: #94a3b8;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.ant-modal-content h4 {
+    background: linear-gradient(135deg, #f43f5e, #ec4899, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+/* ========================================================================
+   RESPONSIVE
+   ======================================================================== */
+@media (max-width: 768px) {
+    .FormFieldContainer2 {
+        grid-template-columns: 1fr;
+    }
+
+    .contentArea {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .UserTable th, .UserTable td {
+        padding: 10px;
+        font-size: 0.75rem;
+    }
+
+    .InvoiceTopBtns {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tfootcontainer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sameCustomerDetailsFormContainer {
+        gap: 12px;
+    }
+
+    .CustomerDetailsFormContainer {
+        overflow-x: auto;
+    }
+
+    .table-responsive,
+    .UserTable,
+    .ProductTable {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .manageTestsSearchBar {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .manageTestsSearchBar input {
+        width: 100%;
+    }
+
+    .sortBtn, .filterBtn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .actionBtn, .actionTrashBtn {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contentArea {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .bwFormHeadings {
+        font-size: 1rem;
+    }
+
+    .UserTable th, .UserTable td {
+        padding: 8px 6px;
+        font-size: 0.7rem;
+    }
+
+    .leftBtns, .rightBtns {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+    }
+
+    .numberOfPagination {
+        padding: 4px 8px;
+        font-size: 0.72rem;
+    }
+
+    .ant-modal-content {
+        padding: 16px !important;
+        border-radius: 14px !important;
+        margin: 10px !important;
+    }
+}
+
+/* ========================================================================
+   ========================  LIGHT MODE  =================================
+   ======================================================================== */
+
+[data-theme="light"] .contentArea {
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    border: 1px solid rgba(244, 63, 94, 0.08);
+    box-shadow:
+        0 10px 30px rgba(244, 63, 94, 0.06),
+        0 4px 12px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    animation: none;
+}
+
+[data-theme="light"] .contentArea:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 16px 40px rgba(244, 63, 94, 0.1),
+        0 6px 16px rgba(0, 0, 0, 0.06),
+        0 0 30px rgba(244, 63, 94, 0.06);
+}
+
+[data-theme="light"] .contentArea::before {
+    display: none;
+}
+
+/* ---- Light inputs (scoped to admin) ---- */
+[data-theme="light"] .contentArea input,
+[data-theme="light"] .contentArea select,
+[data-theme="light"] .contentArea textarea,
+[data-theme="light"] .popup-content input,
+[data-theme="light"] .popup-content select,
+[data-theme="light"] .popup-content textarea,
+[data-theme="light"] .ant-modal-content input,
+[data-theme="light"] .ant-modal-content select,
+[data-theme="light"] .ant-modal-content textarea {
     background-color: #ffffff;
-    padding: 5px 15px;
-    margin: 15px;
-    border-radius: 5px;
+    border-color: #e2e8f0;
+    color: #1e293b;
 }
-.entriesPagination{
-    font-size: var(--text-size);
-    font-family: var(--text-font);
-    font-weight: 400;
+
+[data-theme="light"] .contentArea select,
+[data-theme="light"] .popup-content select,
+[data-theme="light"] .ant-modal-content select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
 }
-.subscriptionName{
-    font-family: var(--sub-heading-font);
-    font-weight: 400;
-    background-color: #fff;
-    padding: 8px 0;
-    border-radius: 20px;
-    font-size: var( --navlinks-size);
+
+[data-theme="light"] .contentArea select:focus,
+[data-theme="light"] .popup-content select:focus,
+[data-theme="light"] .ant-modal-content select:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f43f5e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
 }
-.SubscriptionPrice{
-    font-size: var(--heading-size);
-    color: var(--linkSentence-color);
+
+[data-theme="light"] .contentArea input:focus,
+[data-theme="light"] .contentArea select:focus,
+[data-theme="light"] .contentArea textarea:focus,
+[data-theme="light"] .popup-content input:focus,
+[data-theme="light"] .popup-content select:focus,
+[data-theme="light"] .popup-content textarea:focus,
+[data-theme="light"] .ant-modal-content input:focus,
+[data-theme="light"] .ant-modal-content select:focus,
+[data-theme="light"] .ant-modal-content textarea:focus {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.06);
+    background-color: #ffffff;
+}
+
+[data-theme="light"] .contentArea input::placeholder,
+[data-theme="light"] .contentArea textarea::placeholder,
+[data-theme="light"] .popup-content input::placeholder,
+[data-theme="light"] .popup-content textarea::placeholder,
+[data-theme="light"] .ant-modal-content input::placeholder,
+[data-theme="light"] .ant-modal-content textarea::placeholder {
+    color: #9ca3af;
+}
+
+[data-theme="light"] .contentArea select option,
+[data-theme="light"] .popup-content select option,
+[data-theme="light"] .ant-modal-content select option {
+    background: #ffffff;
+    color: #1e293b;
+}
+
+/* ---- Light labels ---- */
+[data-theme="light"] .FormFieldContainer2 label,
+[data-theme="light"] .contentArea label {
+    color: #475569;
+}
+
+/* ---- Light headings ---- */
+[data-theme="light"] .bwFormHeadings {
+    background: linear-gradient(135deg, #e11d48, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-theme="light"] .bwFormText {
+    color: #6b7280;
+}
+
+/* ---- Light tables ---- */
+[data-theme="light"] .UserTable,
+[data-theme="light"] .ProductTable {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .UserTable th,
+[data-theme="light"] .ProductTable th {
+    background: rgba(244, 63, 94, 0.03);
+    border-bottom: 2px solid rgba(244, 63, 94, 0.08);
+    color: #475569;
+}
+
+[data-theme="light"] .UserTable tr,
+[data-theme="light"] .ProductTable tr {
+    border-bottom-color: #f1f5f9;
+}
+
+[data-theme="light"] .UserTable tbody tr:nth-child(even),
+[data-theme="light"] .ProductTable tbody tr:nth-child(even) {
+    background: rgba(244, 63, 94, 0.012);
+}
+
+[data-theme="light"] .UserTable tr:hover,
+[data-theme="light"] .ProductTable tr:hover {
+    background: rgba(244, 63, 94, 0.03) !important;
+}
+
+[data-theme="light"] .UserTable td,
+[data-theme="light"] .ProductTable td {
+    color: #475569;
+}
+
+/* ---- Light popup ---- */
+[data-theme="light"] .popup-content {
+    background: #ffffff;
+    border-color: rgba(244, 63, 94, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .popup-content h5 {
+    color: #0f172a;
+}
+
+[data-theme="light"] .close-popup-btn {
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    color: #475569;
+}
+
+[data-theme="light"] .close-popup-btn:hover {
+    background: rgba(244, 63, 94, 0.06);
+    color: #f43f5e;
+}
+
+/* ---- Light checkboxes ---- */
+[data-theme="light"] input[type="checkbox"] {
+    border-color: #d1d5db;
+    background: #ffffff;
+}
+
+[data-theme="light"] input[type="checkbox"]:hover {
+    border-color: rgba(244, 63, 94, 0.4);
+    background: rgba(244, 63, 94, 0.03);
+}
+
+[data-theme="light"] input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    border-color: #f43f5e;
+}
+
+/* ---- Light pagination ---- */
+[data-theme="light"] .leftBtns,
+[data-theme="light"] .rightBtns {
+    background: #f3f4f6;
+    border-color: #e5e7eb;
+    color: #475569;
+}
+
+[data-theme="light"] .leftBtns:hover,
+[data-theme="light"] .rightBtns:hover {
+    background: rgba(244, 63, 94, 0.06);
+    color: #f43f5e;
+}
+
+[data-theme="light"] .entriesPagination {
+    color: #6b7280;
+}
+
+[data-theme="light"] .numberOfPagination {
+    color: #475569;
+}
+
+/* ---- Light action buttons ---- */
+[data-theme="light"] .actionBtn {
+    background: rgba(59, 130, 246, 0.06);
+    color: #3b82f6;
+    border-color: rgba(59, 130, 246, 0.1);
+}
+
+[data-theme="light"] .actionBtn:hover {
+    background: #3b82f6;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="light"] .actionTrashBtn {
+    background: rgba(239, 68, 68, 0.06);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="light"] .actionTrashBtn:hover {
+    background: #ef4444;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+/* ---- Light misc ---- */
+[data-theme="light"] .BrandTextContainer h4 {
+    color: #0f172a;
+}
+
+[data-theme="light"] .BrandTextContainer p {
+    color: #6b7280;
+}
+
+[data-theme="light"] .InvoiceCreationDetails {
+    background: rgba(244, 63, 94, 0.03);
+    border-color: rgba(244, 63, 94, 0.08);
+}
+
+[data-theme="light"] .InvoiceCreationDetails p {
+    color: #475569;
+}
+
+[data-theme="light"] .rightDetails {
+    color: #6b7280;
+}
+
+/* ---- Light modal overrides ---- */
+[data-theme="light"] .ant-modal-content {
+    background: #ffffff !important;
+    border-color: rgba(244, 63, 94, 0.1) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="light"] .ant-modal-content .form-control {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #1e293b;
+}
+
+[data-theme="light"] .ant-modal-content .form-control:focus {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.06);
+}
+
+[data-theme="light"] .ant-modal-content label {
+    color: #475569;
+}
+
+[data-theme="light"] .ant-modal-content h4 {
+    background: linear-gradient(135deg, #e11d48, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-theme="light"] .ant-modal-close {
+    color: #6b7280 !important;
+}
+
+[data-theme="light"] .ant-modal-close:hover {
+    color: #f43f5e !important;
+}
+
+/* ---- Light skeleton loader ---- */
+[data-theme="light"] .field-skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: fieldShimmer 1.5s ease infinite;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .field-skeleton span {
+    color: #94a3b8;
+}
+
+/* ---- Light scrollbar ---- */
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="light"] * {
+    scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+}
+
+/* ---- Light search bar ---- */
+[data-theme="light"] .manageTestsSearchBar input {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #1e293b;
+}
+
+/* ---- MCQ Checkbox Group (Create Test) ---- */
+.mcq-checkbox-group {
+    background: #0c1024 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px;
+    max-height: 350px;
+    overflow-y: auto;
+    color: #d1d5db;
+}
+
+.mcq-checkbox-group span {
+    color: #d1d5db;
+    font-size: 0.82rem;
+}
+
+.mcq-checkbox-group .alert {
+    background: rgba(244, 63, 94, 0.08) !important;
+    border: 1px solid rgba(244, 63, 94, 0.15) !important;
+    border-radius: 10px !important;
+    color: #f43f5e !important;
+}
+
+.mcq-checkbox-group .alert small {
+    color: #94a3b8 !important;
+}
+
+[data-theme="light"] .mcq-checkbox-group {
+    background: #f8fafc !important;
+    border-color: #e2e8f0;
+}
+
+[data-theme="light"] .mcq-checkbox-group span {
+    color: #475569;
+}
+
+[data-theme="light"] .mcq-checkbox-group .alert {
+    background: #fff7ed !important;
+    border-color: #fdba74 !important;
+    color: #c2410c !important;
 }

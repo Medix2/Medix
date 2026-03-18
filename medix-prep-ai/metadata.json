@@ -1,0 +1,7 @@
+{
+  "name": "Medix Prep AI",
+  "description": "AI-powered assistant for MDCAT, NUMS, AFNS, and medical exam preparation in Pakistan. Supports Urdu and English with live voice interaction.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

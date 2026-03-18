@@ -1,0 +1,500 @@
+/* ===== Reported Questions Admin Page ===== */
+.rq-page {
+    padding: 2rem 2.5rem;
+}
+
+.rq-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.rq-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 0.25rem;
+}
+
+.rq-subtitle {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0;
+}
+
+.rq-filter {
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.rq-loading,
+.rq-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.rq-empty h3 {
+    margin: 0 0 0.5rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Report List */
+.rq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Card */
+.rq-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.rq-card:hover {
+    border-color: rgba(245, 158, 11, 0.15);
+}
+
+.rq-card--expanded {
+    border-color: rgba(245, 158, 11, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.rq-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    gap: 1rem;
+}
+
+.rq-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rq-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.rq-status-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    text-transform: capitalize;
+}
+
+.rq-issue-tag {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: rgba(244, 63, 94, 0.08);
+    color: #f43f5e;
+    border: 1px solid rgba(244, 63, 94, 0.15);
+}
+
+.rq-question-preview {
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rq-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+/* Action Buttons */
+.rq-actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.rq-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+}
+
+.rq-action--view {
+    color: #3b82f6;
+}
+
+.rq-action--view:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+
+.rq-action--resolve {
+    color: #22c55e;
+}
+
+.rq-action--resolve:hover {
+    background: #22c55e;
+    color: #fff;
+}
+
+.rq-action--dismiss {
+    color: #6b7280;
+}
+
+.rq-action--dismiss:hover {
+    background: #6b7280;
+    color: #fff;
+}
+
+.rq-action--delete {
+    color: #ef4444;
+}
+
+.rq-action--delete:hover {
+    background: #ef4444;
+    color: #fff;
+}
+
+/* Expanded */
+.rq-expanded {
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    animation: sq-slide-down 0.25s ease;
+}
+
+.rq-description {
+    background: rgba(59, 130, 246, 0.05);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+.rq-description p {
+    margin: 0.25rem 0 0;
+}
+
+.rq-question-full {
+    margin-bottom: 1rem;
+}
+
+.rq-q-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.rq-q-image {
+    max-width: 350px;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+}
+
+.rq-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.rq-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+.rq-option--correct {
+    background: rgba(34, 197, 94, 0.08);
+    border-color: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+}
+
+.rq-option-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.rq-option--correct .rq-option-letter {
+    background: #22c55e;
+    color: #fff;
+}
+
+.rq-explanation {
+    background: rgba(255, 209, 102, 0.06);
+    border: 1px solid rgba(255, 209, 102, 0.15);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.rq-status-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.rq-status-btn {
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid color-mix(in srgb, var(--status-color) 20%, transparent);
+    background: color-mix(in srgb, var(--status-color) 8%, transparent);
+    color: var(--status-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: capitalize;
+    transition: all 0.2s;
+}
+
+.rq-status-btn:hover {
+    background: var(--status-color);
+    color: #fff;
+}
+
+.rq-status-btn--active {
+    background: var(--status-color);
+    color: #fff;
+}
+
+/* Light Theme */
+[data-theme="light"] .rq-subtitle {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] .rq-filter {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #334155;
+}
+
+[data-theme="light"] .rq-card {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .rq-meta {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] .rq-description {
+    background: #f0f9ff;
+    border-color: #bfdbfe;
+    color: #334155;
+}
+
+[data-theme="light"] .rq-option {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+[data-theme="light"] .rq-explanation {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #78350f;
+}
+
+/* ===== Edit & Fix MCQ Button ===== */
+.rq-edit-mcq-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    margin-top: 1rem;
+    background: rgba(59, 130, 246, 0.08);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rq-edit-mcq-btn:hover {
+    background: #3b82f6;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* ===== Edit MCQ Modal Form ===== */
+.rq-edit-modal {
+    width: 650px;
+}
+
+.rq-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.rq-edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.rq-edit-field label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.rq-edit-field textarea,
+.rq-edit-field input[type="text"] {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: inherit;
+    resize: vertical;
+}
+
+.rq-edit-field textarea:focus,
+.rq-edit-field input[type="text"]:focus {
+    outline: none;
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.rq-edit-field select {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+}
+
+.rq-edit-section-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 0.25rem;
+}
+
+.rq-edit-option-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rq-edit-option-row input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.rq-edit-option-row input:focus {
+    outline: none;
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.rq-edit-option-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.rq-edit-option-letter--correct {
+    background: #22c55e;
+    color: #fff;
+}
+
+.rq-edit-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.rq-edit-row .rq-edit-field {
+    flex: 1;
+}
+
+/* Light Theme Edit */
+[data-theme="light"] .rq-edit-field label {
+    color: #475569;
+}
+
+[data-theme="light"] .rq-edit-field textarea,
+[data-theme="light"] .rq-edit-field input[type="text"],
+[data-theme="light"] .rq-edit-option-row input {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #1e293b;
+}
+
+[data-theme="light"] .rq-edit-field select {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #1e293b;
+}
+
+[data-theme="light"] .rq-edit-option-letter {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+[data-theme="light"] .rq-edit-section-label {
+    color: #334155;
+}

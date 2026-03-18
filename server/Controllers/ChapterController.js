@@ -78,31 +78,10 @@ const updateChapterController = async (req, res) => {
   }
 };
 
-// Get All Chapters
-// const getAllChaptersController = async (req, res) => {
-//   try {
-//     const chapters = await chapterModel.find().populate("subject", "name");
-//     res.status(200).send({
-//       success: true,
-//       message: "List of all chapters",
-//       chapters,
-//     });
-//   } catch (error) {
-//     res.status(500).send({
-//       success: false,
-//       message: "Error while getting all chapters",
-//       error,
-//     });
-//   }
-// };
-
 const getAllChaptersController = async (req, res) => {
   try {
     const chapters = await chapterModel.find();
-    console.log("Raw Chapters Data:", chapters);
-
     const populatedChapters = await chapterModel.find().populate("subject", "name");
-    console.log("Populated Chapters Data:", populatedChapters);
 
     res.status(200).send({
       success: true,

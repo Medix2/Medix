@@ -1,4 +1,4 @@
-import React , {useState, useEffect} from 'react'
+import React, { useState, useEffect, useContext } from 'react'
 import Layout from '../../Components/Layout'
 import '../../Styles/PageStyles/AdminDashboard.css'
 import { FaArrowRight } from "react-icons/fa";
@@ -9,35 +9,45 @@ import { MdOutlinePendingActions } from "react-icons/md";
 import { FaBox, FaUsers } from 'react-icons/fa';
 import vector2 from '../../Assets/object.png'
 import axios from 'axios';
+import { BrandingContext } from '../../Context/BrandingContext';
+const API_URL = process.env.REACT_APP_API_URL;
 
 const AdminDashboard = () => {
-
-  const [bannerUrl, setBannerUrl] = useState(null);
-
-    useEffect(() => {
-        const fetchBanner = async () => {
-            try {
-                const response = await axios.get('http://localhost:5000/api/v1/banner/get');
-                setBannerUrl(response.data.imageUrl);
-            } catch (error) {
-                console.error('Fetch Banner Error:', error);
-            }
-        };
-        fetchBanner();
-    }, []);
+  const { branding } = useContext(BrandingContext);
 
   return (
     <Layout title={"Dashboard"}>
-      
+
       <div>
 
-        {/* Banner */}
-        <div className='BannerContainer'>
-         {bannerUrl && <img src={bannerUrl} alt="Dashboard Banner" style={{ width: '100%' }} />}
+        {/* Reborn Welcome Banner - Same as Student Dashboard */}
+        <div className="welcome-banner" style={branding?.bannerImage ? {
+          backgroundImage: `linear-gradient(135deg, rgba(0,78,64,0.9) 0%, rgba(6,78,59,0.8) 100%), url(${API_URL}${branding.bannerImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
+        } : {}}>
+          <div className="banner-content">
+            <div className="banner-text">
+              <h3>{branding?.bannerHeading || "Welcome Back, Admin!"}</h3>
+              <p>{branding?.bannerQuote || "Manage your platform with ease."}</p>
+              <span className="banner-subtext">{branding?.siteName || "Medix Prep Point"} - {branding?.bannerSubtext || "Admin Dashboard"}</span>
+            </div>
+
+            <div className="banner-image">
+              <div className="mascot-wrapper">
+                <img
+                  src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Bear.png"
+                  alt="Bear Mascot"
+                  className="mascot-img"
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
         {/*  Stats */}
-        <div className='userStatsContainer mt-4'>
+
+        {/* <div className='userStatsContainer mt-4'>
           <h4 className='subHeading'>Stats</h4>
 
           <div className='userStatsBoxContainer mt-3'>
@@ -120,7 +130,7 @@ const AdminDashboard = () => {
 
           </div>
 
-        </div>
+        </div> */}
 
       </div>
 

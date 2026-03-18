@@ -1,15 +1,15 @@
 const cron = require('node-cron');
-const User = require('../Models/UserModel'); // Adjust the path if needed
+const User = require('../Models/UserModel'); 
 const moment = require('moment');
 
-cron.schedule('0 * * * *', async () => { // Runs every hour
+cron.schedule('0 * * * *', async () => { 
   try {
     const users = await User.find({ 'subscriptions.active': true });
     for (const user of users) {
       for (const subscription of user.subscriptions) {
         if (subscription.active && subscription.expirationDate && moment().isAfter(subscription.expirationDate)) {
           subscription.active = false;
-          subscription.action = 'expired';
+          subscription.action = 'default_assigned';
           await user.save();
         }
       }

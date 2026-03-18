@@ -43,7 +43,7 @@ const bannerUpload = multer({
     },
 });
 
-// Excel File Upload Configuration (New)
+// Excel File Upload Configuration (Existing)
 const excelStorage = multer.diskStorage({
     destination: function (req, file, cb) {
         const uploadPath = path.join(__dirname, '../uploads/excel');
@@ -68,7 +68,7 @@ const excelUpload = multer({
     },
 });
 
-// General File Upload Configuration (New)
+// General File Upload Configuration (Modified to include image)
 const generalStorage = multer.diskStorage({
     destination: function (req, file, cb) {
         const uploadPath = path.join(__dirname, '../uploads/general');
@@ -82,6 +82,41 @@ const generalStorage = multer.diskStorage({
     },
 });
 
-const generalUpload = multer({ storage: generalStorage });
+const generalUpload = multer({
+    storage: generalStorage,
+    fileFilter: (req, file, cb) => {
+        const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif']; // Add other image types if needed
+        if (allowedMimeTypes.includes(file.mimetype)) {
+            cb(null, true);
+        } else {
+            cb(null, true, false);
+        }
+    },
+});
 
-module.exports = { studyMaterialUpload, bannerUpload, excelUpload, generalUpload };
+// CSV File Upload Configuration
+const csvStorage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        const uploadPath = path.join(__dirname, '../uploads/csv');
+        if (!fs.existsSync(uploadPath)) {
+            fs.mkdirSync(uploadPath, { recursive: true });
+        }
+        cb(null, uploadPath);
+    },
+    filename: function (req, file, cb) {
+        cb(null, Date.now() + '-' + file.originalname);
+    },
+});
+
+const csvUpload = multer({
+    storage: csvStorage,
+    fileFilter: (req, file, cb) => {
+        if (file.mimetype === 'text/csv' || file.originalname.endsWith('.csv') || file.mimetype === 'application/vnd.ms-excel') {
+            cb(null, true);
+        } else {
+            cb(new Error('Only CSV files are allowed!'), false);
+        }
+    },
+});
+
+module.exports = { studyMaterialUpload, bannerUpload, excelUpload, generalUpload, csvUpload };

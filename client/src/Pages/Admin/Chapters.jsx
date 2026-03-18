@@ -6,6 +6,7 @@ import { FaRegTrashCan } from "react-icons/fa6";
 import { toast } from "react-hot-toast";
 import axios from 'axios';
 import { Modal } from "antd";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const Chapter = () => {
     const [name, setName] = useState("");
@@ -36,7 +37,7 @@ const Chapter = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const { data } = await axios.post("http://localhost:5000/api/v1/chapter/create-chapter", {
+            const { data } = await axios.post(`${API_URL}/api/v1/chapter/create-chapter`, {
                 name,
                 subject: subjectValue, // Fixed subject handling
             });
@@ -56,7 +57,7 @@ const Chapter = () => {
     // Get all Subjects
     const getAllSubjects = async () => {
         try {
-            const { data } = await axios.get("http://localhost:5000/api/v1/subject/get-subject");
+            const { data } = await axios.get(`${API_URL}/api/v1/subject/get-subject`);
             if (data?.success) {
                 setSubjects(data.subject);
             }
@@ -68,7 +69,7 @@ const Chapter = () => {
     // Get all Chapters
     const getAllChapters = async () => {
         try {
-            const { data } = await axios.get("http://localhost:5000/api/v1/chapter/get-chapters");
+            const { data } = await axios.get(`${API_URL}/api/v1/chapter/get-chapters`);
             if (data?.success) {
                 setChapters(data.chapters);
             }
@@ -88,7 +89,7 @@ const Chapter = () => {
         if (!selected) return toast.error("No chapter selected");
         try {
             const { data } = await axios.put(
-                `http://localhost:5000/api/v1/chapter/update-chapter/${selected._id}`,
+                `${API_URL}/api/v1/chapter/update-chapter/${selected._id}`,
                 { name: updatedName, subject: updatedSubjectValue } // Fixed subject update handling
             );
             if (data?.success) {
@@ -109,7 +110,7 @@ const Chapter = () => {
     // Delete Chapter
     const handleDelete = async (id) => {
         try {
-            const { data } = await axios.delete(`http://localhost:5000/api/v1/chapter/delete-chapter/${id}`);
+            const { data } = await axios.delete(`${API_URL}/api/v1/chapter/delete-chapter/${id}`);
             if (data.success) {
                 toast.success("Chapter is deleted");
                 await getAllChapters();

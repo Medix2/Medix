@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useContext } from 'react';
 import Layout from '../../Components/Layout';
+import '../../Styles/PageStyles/CreateCategory.css';
 import { AuthContext } from "../../Context/AuthContext";
 import toast from "react-hot-toast";
 import axios from "axios";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const AdminProfileSetting = () => {
     const [name, setName] = useState("");
@@ -17,7 +19,6 @@ const AdminProfileSetting = () => {
 
     useEffect(() => {
         if (auth?.user) {
-            console.log(auth.user)
             setName(auth.user.name || ""); 
             setEmail(auth.user.email || ""); 
             setphone(auth.user.phone || ""); 
@@ -29,12 +30,10 @@ const AdminProfileSetting = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Auth Object:", auth);
-        console.log("Token being sent:", auth?.token);
     
         try {
             const response = await axios.put(
-                "http://localhost:5000/api/v1/auth/profile",
+                `${API_URL}/api/v1/auth/profile`,
                 {
                     name,
                     email,
@@ -49,8 +48,6 @@ const AdminProfileSetting = () => {
                     },
                 }
             );
-    
-            console.log("API Response:", response);
     
             if (response.data.success) {
                 toast.success("Profile updated successfully!");

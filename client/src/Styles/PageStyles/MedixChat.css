@@ -1,0 +1,581 @@
+/* ========================================
+   MEDIX CHAT WIDGET — Floating AI Assistant
+   ======================================== */
+
+/* ---- Widget Container ---- */
+.mchat-widget {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* ---- Trigger Button ---- */
+.mchat-trigger {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mchat-trigger:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+}
+
+.mchat-trigger-active {
+    background: #1e293b;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Chat Panel ---- */
+.mchat-panel {
+    width: 400px;
+    height: 560px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+    animation: mchatSlideUp 0.3s ease;
+}
+
+@keyframes mchatSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---- Header ---- */
+.mchat-header {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.mchat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mchat-header-icon {
+    font-size: 26px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 8px;
+    border-radius: 12px;
+    line-height: 1;
+}
+
+.mchat-header-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mchat-header-sub {
+    margin: 0;
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+.mchat-close-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.mchat-close-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ---- Tabs ---- */
+.mchat-tabs {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.mchat-tab {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.mchat-tab:hover {
+    color: #475569;
+}
+
+.mchat-tab-active {
+    color: #4f46e5;
+}
+
+.mchat-tab-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #4f46e5;
+    border-radius: 2px 2px 0 0;
+}
+
+/* ---- Content Area ---- */
+.mchat-content {
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ========================================
+   CHAT INTERFACE
+   ======================================== */
+
+.mchat-interface {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #f8fafc;
+}
+
+.mchat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+}
+
+.mchat-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+.mchat-messages::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.2);
+    border-radius: 4px;
+}
+
+/* Message rows */
+.mchat-msg-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.mchat-msg-user {
+    flex-direction: row-reverse;
+}
+
+.mchat-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    background: #e2e8f0;
+}
+
+.mchat-msg-user .mchat-avatar {
+    background: #10b981;
+}
+
+.mchat-msg-bot .mchat-avatar {
+    background: #4f46e5;
+}
+
+/* Bubbles */
+.mchat-bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.55;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.mchat-bubble-user {
+    background: #4f46e5;
+    color: #fff;
+    border-top-right-radius: 4px;
+}
+
+.mchat-bubble-bot {
+    background: #fff;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-top-left-radius: 4px;
+}
+
+.mchat-bubble-content p {
+    margin: 0 0 6px 0;
+}
+
+.mchat-bubble-content p:last-child {
+    margin-bottom: 0;
+}
+
+.mchat-bubble-content ul,
+.mchat-bubble-content ol {
+    margin: 4px 0;
+    padding-left: 18px;
+}
+
+.mchat-bubble-content code {
+    background: rgba(0, 0, 0, 0.06);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.mchat-bubble-content strong {
+    font-weight: 700;
+}
+
+/* Typing indicator */
+.mchat-typing {
+    display: flex;
+    gap: 4px;
+    padding: 4px 2px;
+}
+
+.mchat-typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #94a3b8;
+    animation: mchatBounce 1.2s ease-in-out infinite;
+}
+
+.mchat-typing span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.mchat-typing span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes mchatBounce {
+
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-6px);
+    }
+}
+
+/* Input area */
+.mchat-input-area {
+    padding: 12px 14px;
+    border-top: 1px solid #e2e8f0;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mchat-input {
+    flex: 1;
+    border: none;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    outline: none;
+    transition: box-shadow 0.2s;
+}
+
+.mchat-input:focus {
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+.mchat-send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: none;
+    background: #4f46e5;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mchat-send-btn:hover:not(:disabled) {
+    background: #4338ca;
+    transform: scale(1.05);
+}
+
+.mchat-send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   LIVE VOICE INTERFACE
+   ======================================== */
+
+.mlive-interface {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: #0f172a;
+    color: #fff;
+    padding: 24px;
+    gap: 20px;
+}
+
+.mlive-header {
+    text-align: center;
+}
+
+.mlive-header h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: #818cf8;
+}
+
+.mlive-header p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+    max-width: 260px;
+}
+
+/* Mic Button Area */
+.mlive-mic-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mlive-pulse-ring {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.15);
+    animation: mlivePulse 2s ease-in-out infinite;
+}
+
+@keyframes mlivePulse {
+
+    0%,
+    100% {
+        transform: scale(0.85);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.1;
+    }
+}
+
+.mlive-mic-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    font-size: 32px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 6px 24px rgba(79, 70, 229, 0.3);
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mlive-mic-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.mlive-mic-active {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 6px 24px rgba(239, 68, 68, 0.3);
+    animation: mliveGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes mliveGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(239, 68, 68, 0.5);
+    }
+}
+
+.mlive-mic-connecting {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Controls */
+.mlive-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mlive-mute-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #1e293b;
+    color: #94a3b8;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mlive-mute-btn:hover:not(:disabled) {
+    background: #334155;
+}
+
+.mlive-muted {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.mlive-mute-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.mlive-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: #1e293b;
+    border-radius: 20px;
+    border: 1px solid #334155;
+}
+
+.mlive-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #475569;
+}
+
+.mlive-dot-live {
+    background: #22c55e;
+    animation: mliveStatusPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes mliveStatusPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0);
+    }
+}
+
+.mlive-status-text {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+}
+
+.mlive-hint {
+    font-size: 11px;
+    color: #818cf8;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    padding: 8px 14px;
+    border-radius: 10px;
+    max-width: 260px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 480px) {
+    .mchat-panel {
+        width: calc(100vw - 24px);
+        height: calc(100vh - 100px);
+        border-radius: 16px;
+    }
+
+    .mchat-widget {
+        bottom: 12px;
+        right: 12px;
+    }
+
+    .mchat-trigger {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+}

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medix Portal | Enter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            background: #0a0a0a;
+        }
+
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .login-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            padding: 50px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 400px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .login-overlay h1 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .login-overlay p {
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #16a34a;
+            box-shadow: 0 0 20px rgba(22, 163, 74, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(22, 163, 74, 0.4);
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Door opening animation container */
+        .door-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .door-transition.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .knock-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 5;
+        }
+
+        .knock-indicator.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="three-canvas"></canvas>
+
+    <div class="login-overlay" id="login-form">
+        <h1>Welcome to Medix</h1>
+        <p>Enter your credentials to proceed</p>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="admin@medix.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="login-btn">🚪 Knock to Enter</button>
+        </form>
+    </div>
+
+    <div class="knock-indicator" id="knock-indicator">*knock knock* 🚪</div>
+    <div class="door-transition" id="door-transition"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // =========================================
+        // THREE.JS 3D SCENE SETUP
+        // =========================================
+        const canvas = document.getElementById('three-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setClearColor(0x0a0a0a);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        const spotlight = new THREE.SpotLight(0xffa500, 1.5);
+        spotlight.position.set(0, 10, 5);
+        spotlight.castShadow = true;
+        scene.add(spotlight);
+
+        const pointLight = new THREE.PointLight(0x16a34a, 1, 50);
+        pointLight.position.set(0, 3, 2);
+        scene.add(pointLight);
+
+        // Ground
+        const groundGeometry = new THREE.PlaneGeometry(50, 50);
+        const groundMaterial = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.8 });
+        const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -2;
+        scene.add(ground);
+
+        // Wall with door frame
+        const wallGeometry = new THREE.BoxGeometry(15, 10, 0.5);
+        const wallMaterial = new THREE.MeshStandardMaterial({ color: 0x2d2d2d });
+        const wall = new THREE.Mesh(wallGeometry, wallMaterial);
+        wall.position.set(0, 3, -5);
+        scene.add(wall);
+
+        // Door Frame
+        const frameGeometry = new THREE.BoxGeometry(3.5, 6.5, 0.6);
+        const frameMaterial = new THREE.MeshStandardMaterial({ color: 0x8B4513 });
+        const frame = new THREE.Mesh(frameGeometry, frameMaterial);
+        frame.position.set(0, 1.25, -4.7);
+        scene.add(frame);
+
+        // Door (will animate)
+        const doorGeometry = new THREE.BoxGeometry(3, 6, 0.2);
+        const doorMaterial = new THREE.MeshStandardMaterial({ color: 0x16a34a, metalness: 0.3, roughness: 0.6 });
+        const door = new THREE.Mesh(doorGeometry, doorMaterial);
+        door.position.set(0, 1, -4.5);
+        scene.add(door);
+
+        // Door handle
+        const handleGeometry = new THREE.SphereGeometry(0.15, 16, 16);
+        const handleMaterial = new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.8 });
+        const handle = new THREE.Mesh(handleGeometry, handleMaterial);
+        handle.position.set(1.2, 1, -4.3);
+        scene.add(handle);
+
+        // Person (simple capsule shape)
+        const personGroup = new THREE.Group();
+
+        // Body
+        const bodyGeometry = new THREE.CapsuleGeometry(0.4, 1.2, 4, 8);
+        const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0x333333 });
+        const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+        body.position.y = 0.8;
+        personGroup.add(body);
+
+        // Head
+        const headGeometry = new THREE.SphereGeometry(0.3, 16, 16);
+        const headMaterial = new THREE.MeshStandardMaterial({ color: 0xffdbac });
+        const head = new THREE.Mesh(headGeometry, headMaterial);
+        head.position.y = 1.9;
+        personGroup.add(head);
+
+        personGroup.position.set(0, -2, 8);
+        scene.add(personGroup);
+
+        // Camera position
+        camera.position.set(0, 2, 12);
+        camera.lookAt(0, 1, -4);
+
+        // Animation state
+        let personWalking = true;
+        let doorOpening = false;
+        let doorRotation = 0;
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Person walking towards door
+            if (personWalking && personGroup.position.z > 2) {
+                personGroup.position.z -= 0.03;
+                // Bobbing animation
+                personGroup.position.y = -2 + Math.sin(Date.now() * 0.01) * 0.1;
+            } else {
+                personWalking = false;
+            }
+
+            // Door opening animation
+            if (doorOpening && doorRotation < Math.PI / 2) {
+                doorRotation += 0.02;
+                door.rotation.y = doorRotation;
+                door.position.x = Math.sin(doorRotation) * 1.5;
+                door.position.z = -4.5 + Math.cos(doorRotation) * 1.5 - 1.5;
+            }
+
+            // Subtle camera movement
+            camera.position.x = Math.sin(Date.now() * 0.0005) * 0.5;
+            camera.lookAt(0, 1, -4);
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // =========================================
+        // LOGIN FORM LOGIC
+        // =========================================
+        const loginForm = document.getElementById('loginForm');
+        const knockIndicator = document.getElementById('knock-indicator');
+        const doorTransition = document.getElementById('door-transition');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+
+        // Knock animation on input focus
+        emailInput.addEventListener('focus', () => {
+            knockIndicator.classList.add('visible');
+            setTimeout(() => knockIndicator.classList.remove('visible'), 1500);
+        });
+
+        // Form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Start door opening animation
+            doorOpening = true;
+
+            // Hide login form
+            document.getElementById('login-form').style.opacity = '0';
+
+            // After door opens, transition to main portal
+            setTimeout(() => {
+                doorTransition.classList.add('active');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 500);
+            }, 2500);
+        });
+    </script>
+</body>
+
+</html>

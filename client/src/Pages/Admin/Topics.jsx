@@ -6,6 +6,7 @@ import { FaRegTrashCan } from "react-icons/fa6";
 import { toast } from "react-hot-toast";
 import axios from 'axios';
 import { Modal } from "antd";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const Topics = () => {
     const [name, setName] = useState("");
@@ -42,7 +43,7 @@ const Topics = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const { data } = await axios.post("http://localhost:5000/api/v1/topic/create-topic", {
+            const { data } = await axios.post(`${API_URL}/api/v1/topic/create-topic`, {
                 name,
                 subject: subjectValue, 
                 chapter: chapterValue
@@ -64,7 +65,7 @@ const Topics = () => {
     // Get all Topics
     const getAlltopics = async () => {
         try {
-            const { data } = await axios.get("http://localhost:5000/api/v1/topic/get-topics");
+            const { data } = await axios.get(`${API_URL}/api/v1/topic/get-topics`);
             if (data?.success) {
                 setTopic(data.topics);
             }
@@ -76,7 +77,7 @@ const Topics = () => {
     // Get all Subjects
     const getAllSubjects = async () => {
         try {
-            const { data } = await axios.get("http://localhost:5000/api/v1/subject/get-subject");
+            const { data } = await axios.get(`${API_URL}/api/v1/subject/get-subject`);
             if (data?.success) {
                 setSubjects(data.subject);
             }
@@ -88,7 +89,7 @@ const Topics = () => {
     // Get all Chapters
     const getAllChapters = async () => {
         try {
-            const { data } = await axios.get("http://localhost:5000/api/v1/chapter/get-chapters");
+            const { data } = await axios.get(`${API_URL}/api/v1/chapter/get-chapters`);
             if (data?.success) {
                 setChapters(data.chapters);
             }
@@ -120,7 +121,7 @@ const Topics = () => {
         if (!selected) return toast.error("No Topic selected");
         try {
             const { data } = await axios.put(
-                `http://localhost:5000/api/v1/topic/update-topic/${selected._id}`,
+                `${API_URL}/api/v1/topic/update-topic/${selected._id}`,
                 { name: updatedName, subject: updatedSubjectValue , chapter: updatedChapterValue} 
             );
             if (data?.success) {
@@ -142,7 +143,7 @@ const Topics = () => {
     // Delete Topic
     const handleDelete = async (id) => {
         try {
-            const { data } = await axios.delete(`http://localhost:5000/api/v1/topic/delete-topic/${id}`);
+            const { data } = await axios.delete(`${API_URL}/api/v1/topic/delete-topic/${id}`);
             if (data.success) {
                 toast.success("Topic is deleted");
                 await getAlltopics();

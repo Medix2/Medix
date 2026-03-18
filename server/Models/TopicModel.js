@@ -28,6 +28,10 @@ const topicSchema = new mongoose.Schema({
   studyMaterial: [{
     type: mongoose.Schema.Types.ObjectId,
     ref: 'StudyMaterial',
+  }],
+  Lecture: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Lecture',
   }]
 });
 

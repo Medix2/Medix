@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medix Portal | Reborn</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="https://portal.medixprep.com/static/media/Logo.2215070b1b65ccf58fec.jpg" alt="Medix Logo">
+                    <div class="logo-text">
+                        <h1>Medix</h1>
+                        <span>Prep Point</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <nav class="sidebar-nav">
+                    <div class="nav-section admin-nav">Main</div>
+                    <div class="nav-item active admin-nav" data-view="dashboard">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </div>
+
+                    <div class="nav-section admin-nav">Medix Q-Bank</div>
+                    <div class="nav-dropdown admin-nav" id="qbank-dropdown">
+                        <div class="nav-item dropdown-toggle" onclick="toggleDropdown('qbank-dropdown')">
+                            <i class="fas fa-database"></i>
+                            <span>Medix Q-Bank</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="nav-item" data-view="qbank-categories"><span>Categories</span></div>
+                            <div class="nav-item" data-view="qbank-subjects"><span>Subjects</span></div>
+                            <div class="nav-item" data-view="qbank-chapters"><span>Chapters</span></div>
+                            <div class="nav-item" data-view="qbank-topics"><span>Topics</span></div>
+                            <div class="nav-item" data-view="qbank-add-mcqs"><span>Add MCQ's</span></div>
+                            <div class="nav-item" data-view="qbank-manage-mcqs"><span>Manage MCQ's</span></div>
+                            <div class="nav-item" data-view="qbank-study-material"><span>Study Material</span></div>
+                            <div class="nav-item" data-view="qbank-lectures"><span>Lectures</span></div>
+                            <div class="nav-item" data-view="qbank-bulk-import"><span>Bulk Import</span></div>
+                        </div>
+                    </div>
+
+                    <div class="nav-section admin-nav">Assessments</div>
+                    <div class="nav-dropdown admin-nav" id="assessments-dropdown">
+                        <div class="nav-item dropdown-toggle" onclick="toggleDropdown('assessments-dropdown')">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Test Sessions</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="nav-item" data-view="test-sessions"><span>testSession</span></div>
+                            <div class="nav-item" data-view="tests"><span>Tests</span></div>
+                        </div>
+                    </div>
+
+                    <div class="nav-section admin-nav">Operations</div>
+                    <div class="nav-dropdown admin-nav" id="subscriptions-dropdown">
+                        <div class="nav-item dropdown-toggle" onclick="toggleDropdown('subscriptions-dropdown')">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Subscriptions</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="nav-item" data-view="subscriptions"><span>Subscription</span></div>
+                            <div class="nav-item" data-view="manage-subscriptions"><span>Manage Subscriptions</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown admin-nav" id="students-dropdown">
+                        <div class="nav-item dropdown-toggle" onclick="toggleDropdown('students-dropdown')">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Students Data</span>
+                            <i class="fas fa-chevron-down arrow"></i>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="nav-item" data-view="students"><span>Manage Students</span></div>
+                            <div class="nav-item" data-view="test-results"><span>Test Results</span></div>
+                        </div>
+                    </div>
+
+                    <div class="nav-section admin-nav">System</div>
+                    <div class="nav-item admin-nav" data-view="profile">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Profile Settings</span>
+                    </div>
+                    <div class="nav-item admin-nav" data-view="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </div>
+                    <div class="nav-item admin-nav" data-view="branding">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Branding Studio</span>
+                    </div>
+
+                    <!-- Student Specific Navigation (V7) -->
+                    <div class="nav-section student-nav" style="display: none;">My Study Center</div>
+                    <div class="nav-item student-nav" data-view="student-dashboard" style="display: none;">
+                        <i class="fas fa-home"></i>
+                        <span>Student Dashboard</span>
+                    </div>
+                    <div class="nav-item student-nav" data-view="student-vault" style="display: none;">
+                        <i class="fas fa-book-reader"></i>
+                        <span>Resources & Vault</span>
+                    </div>
+
+                    <div class="nav-section student-nav" style="display: none;">Assessment Lab</div>
+                    <div class="nav-item student-nav" data-view="student-quiz-builder" style="display: none;">
+                        <i class="fas fa-magic"></i>
+                        <span>Quiz Builder</span>
+                    </div>
+                    <div class="nav-item student-nav" data-view="student-test-sessions" style="display: none;">
+                        <i class="fas fa-vial"></i>
+                        <span>My Test Sessions</span>
+                    </div>
+
+                    <div class="nav-section student-nav" style="display: none;">Analytics</div>
+                    <div class="nav-item student-nav" data-view="student-stats" style="display: none;">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Progress & Stats</span>
+                    </div>
+
+                    <div class="nav-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </div>
+                </nav>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h2 id="view-title">Dashboard</h2>
+                    <div class="quick-stats-bar">
+                        <span class="stat"><i class="fas fa-users"></i> 12,402 Active Students</span>
+                        <span class="divider">|</span>
+                        <span class="stat"><i class="fas fa-fire"></i> 1,520 Studying Now</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <!-- Role Switcher (V7 Simulation) -->
+                        <div class="role-switcher">
+                            <button id="btn-admin" class="role-btn active" onclick="switchRole('admin')">Admin</button>
+                            <button id="btn-student" class="role-btn" onclick="switchRole('student')">Student</button>
+                        </div>
+                        <!-- Province Selector (V6 Hybrid) -->
+                        <div class="province-selector">
+                            <select id="province-filter">
+                                <option value="punjab">MDCAT Punjab</option>
+                                <option value="federal">MDCAT Federal</option>
+                                <option value="sindh">MDCAT Sindh</option>
+                                <option value="aku">AKU / Private</option>
+                            </select>
+                        </div>
+                        <button class="round-btn search-trigger" onclick="openSearch()"><i
+                                class="fas fa-search"></i></button>
+                        <button class="round-btn"><i class="fas fa-bell"></i></button>
+                        <div class="user-profile">
+                            <img src="https://via.placeholder.com/40" alt="Admin" class="avatar">
+                            <span class="user-name">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="content-view active">
+                <div class="welcome-banner">
+                    <div class="banner-content">
+                        <div class="banner-text">
+                            <h3>Welcome to Medix Prep Point!</h3>
+                            <p>"The future belongs to those who believe in the beauty of their dreams."</p>
+                            <span class="banner-subtext">Dr. Abdul Rehman - Your journey starts here.</span>
+                        </div>
+                        <div class="banner-image">
+                            <!-- Bear Emoji as Mascot with Animation Wrapper -->
+                            <div class="mascot-wrapper">
+                                <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Bear.png"
+                                    alt="Bear Mascot" width="140">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Theta AI Predictor (V6 Hybrid) -->
+                    <div class="card glass theta-card premium-border">
+                        <div class="card-header">
+                            <h4><i class="fas fa-brain"></i> Theta AI Predictor</h4>
+                            <span class="badge-premium">Ultimate</span>
+                        </div>
+                        <div class="theta-content">
+                            <div class="prediction-main">
+                                <span class="percentile">98.4<sup>th</sup></span>
+                                <span class="label">Predicted Percentile</span>
+                            </div>
+                            <div class="theta-mini-stats">
+                                <div class="mini-stat"><span>Reliability</span><strong>High</strong></div>
+                                <div class="mini-stat"><span>Target</span><strong>KEMU</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Card -->
+                    <div class="card glass stats-card">
+                        <div class="card-header">
+                            <h4>Overall Progress</h4>
+                        </div>
+                        <div class="gauges-container">
+                            <div class="gauge-item">
+                                <div class="gauge" style="--p:85; --c:#e63c49;">85%</div>
+                                <span>MCQ Accuracy</span>
+                            </div>
+                            <div class="gauge-item">
+                                <div class="gauge" style="--p:62; --c:#10b981;">62%</div>
+                                <span>Syllabus Covered</span>
+                            </div>
+                            <div class="gauge-item">
+                                <div class="gauge" style="--p:12; --c:#f59e0b;">12</div>
+                                <span>Daily Streak</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card glass actions-card">
+                        <div class="card-header">
+                            <h4>Quick Actions</h4>
+                        </div>
+                        <div class="action-grid">
+                            <button class="action-btn"
+                                onclick="document.dispatchEvent(new CustomEvent('switchView', {detail: 'qbank'}))"><i
+                                    class="fas fa-plus"></i> Add MCQ</button>
+                            <button class="action-btn"
+                                onclick="document.dispatchEvent(new CustomEvent('switchView', {detail: 'students'}))"><i
+                                    class="fas fa-users"></i> Manage Users</button>
+                            <button class="action-btn"
+                                onclick="document.dispatchEvent(new CustomEvent('switchView', {detail: 'tests'}))"><i
+                                    class="fas fa-clipboard-list"></i> New Test</button>
+                            <button class="action-btn"
+                                onclick="document.dispatchEvent(new CustomEvent('switchView', {detail: 'profile'}))"><i
+                                    class="fas fa-cog"></i> Site Settings</button>
+                        </div>
+                    </div>
+
+                    <!-- Announcement Card -->
+                    <div class="card glass announcement-card">
+                        <div class="card-header">
+                            <h4>Announcements</h4>
+                        </div>
+                        <div class="announcement-list">
+                            <div class="announcement">
+                                <span class="date">Oct 24</span>
+                                <p>MDCAT Registration closing soon. Check portal updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topper Spotlight (V6 Hybrid) -->
+                <div class="topper-spotlight mb-4">
+                    <div class="section-title">
+                        <h4><i class="fas fa-star"></i> Medix Toppers Spotlight</h4>
+                    </div>
+                    <div class="spotlight-carousel">
+                        <div class="topper-card">
+                            <img src="https://via.placeholder.com/60" alt="Topper">
+                            <div class="topper-info">
+                                <strong>Areeba Khan</strong>
+                                <span>194/200 - KEMU</span>
+                            </div>
+                        </div>
+                        <div class="topper-card">
+                            <img src="https://via.placeholder.com/60" alt="Topper">
+                            <div class="topper-info">
+                                <strong>Hamza Ali</strong>
+                                <span>191/200 - AIMC</span>
+                            </div>
+                        </div>
+                        <div class="topper-card">
+                            <img src="https://via.placeholder.com/60" alt="Topper">
+                            <div class="topper-info">
+                                <strong>Zainab Bibi</strong>
+                                <span>189/200 - FJMU</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q-Bank View -->
+            <section id="qbank-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Manage Chapters & MCQs</h3>
+                    <button class="primary-btn"><i class="fas fa-plus"></i> Add New MCQ</button>
+                </div>
+
+                <div class="dashboard-grid qbank-grid">
+                    <div class="card glass table-card">
+                        <div class="card-header">
+                            <h4>Recent MCQs</h4>
+                            <div class="header-actions">
+                                <input type="text" placeholder="Search MCQs..." class="search-input">
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="reborn-table" id="mcq-table">
+                                <thead>
+                                    <tr>
+                                        <th>Question</th>
+                                        <th>Subject</th>
+                                        <th>Chapter</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q-Bank Sub-Views (V5 Replication) -->
+            <section id="qbank-categories-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Manage Categories</h3>
+                </div>
+                <div class="card glass form-card mb-4">
+                    <div class="card-header">
+                        <h4>Add Category</h4>
+                    </div>
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Title</label><input type="text" placeholder="Category Title">
+                            </div>
+                            <div class="form-group"><label>Content Type</label><select>
+                                    <option>MCQs</option>
+                                    <option>Lectures</option>
+                                </select></div>
+                            <div class="form-group full-width"><label>Description</label><textarea
+                                    placeholder="Description"></textarea></div>
+                        </div>
+                        <div class="form-actions"><button class="primary-btn">Add Category</button></div>
+                    </form>
+                </div>
+                <div class="card glass table-card">
+                    <div class="table-responsive">
+                        <table class="reborn-table" id="categories-table">
+                            <thead>
+                                <tr>
+                                    <th>Category Name</th>
+                                    <th>Content Type</th>
+                                    <th>Subjects</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="qbank-subjects-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Subjects Registry</h3>
+                </div>
+                <div class="card glass form-card mb-4">
+                    <div class="card-header">
+                        <h4>Add Subject</h4>
+                    </div>
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group full-width"><label>Subject Name</label><input type="text"></div>
+                        </div>
+                        <div class="form-actions"><button class="primary-btn">Add Subject</button></div>
+                    </form>
+                </div>
+                <div class="card glass table-card">
+                    <div class="table-responsive">
+                        <table class="reborn-table" id="subjects-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Subject Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="qbank-chapters-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Chapters Manager</h3>
+                </div>
+                <div class="card glass form-card mb-4">
+                    <div class="card-header">
+                        <h4>Add Chapter</h4>
+                    </div>
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Name</label><input type="text"></div>
+                            <div class="form-group"><label>Subject</label><select>
+                                    <option>Select Subject</option>
+                                </select></div>
+                        </div>
+                        <div class="form-actions"><button class="primary-btn">Add Chapter</button></div>
+                    </form>
+                </div>
+                <div class="card glass table-card">
+                    <div class="table-responsive">
+                        <table class="reborn-table" id="chapters-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Chapter</th>
+                                    <th>Subject</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="qbank-topics-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Topics Manager</h3>
+                </div>
+                <div class="card glass form-card mb-4">
+                    <div class="card-header">
+                        <h4>Add Topic</h4>
+                    </div>
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Name</label><input type="text"></div>
+                            <div class="form-group"><label>Subject</label><select>
+                                    <option>Select Subject</option>
+                                </select></div>
+                            <div class="form-group"><label>Chapter</label><select>
+                                    <option>Select Chapter</option>
+                                </select></div>
+                        </div>
+                        <div class="form-actions"><button class="primary-btn">Add Topic</button></div>
+                    </form>
+                </div>
+                <div class="card glass table-card">
+                    <div class="table-responsive">
+                        <table class="reborn-table" id="topics-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Topics</th>
+                                    <th>Chapter</th>
+                                    <th>Subject</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="qbank-add-mcqs-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>MCQ Creator Studio</h3>
+                </div>
+                <div class="card glass form-card">
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Subject</label><select>
+                                    <option>Select Subject</option>
+                                </select></div>
+                            <div class="form-group"><label>Chapter</label><select>
+                                    <option>Select Chapter</option>
+                                </select></div>
+                            <div class="form-group full-width"><label>Question</label><textarea rows="4"></textarea>
+                            </div>
+                            <div class="form-group"><label>Option A</label><input type="text"></div>
+                            <div class="form-group"><label>Option B</label><input type="text"></div>
+                            <div class="form-group"><label>Option C</label><input type="text"></div>
+                            <div class="form-group"><label>Option D</label><input type="text"></div>
+                            <div class="form-group"><label>Correct Option</label><select>
+                                    <option>A</option>
+                                    <option>B</option>
+                                    <option>C</option>
+                                    <option>D</option>
+                                </select></div>
+                            <div class="form-group full-width"><label>Explanation</label><textarea></textarea></div>
+                        </div>
+                        <div class="form-actions"><button class="primary-btn">Save MCQ</button></div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="qbank-manage-mcqs-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Manage MCQ Bank</h3>
+                </div>
+                <div class="card glass table-card">
+                    <div class="table-responsive">
+                        <table class="reborn-table" id="manage-mcqs-table">
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Subject</th>
+                                    <th>Chapter</th>
+                                    <th>Topic</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="qbank-study-material-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>The Medix Vault</h3>
+                    <div class="header-actions">
+                        <button class="primary-btn"><i class="fas fa-upload"></i> Upload Material</button>
+                    </div>
+                </div>
+
+                <!-- Vault Resource Grid (V6 Hybrid) -->
+                <div class="vault-grid mb-4">
+                    <div class="vault-folder glass-folder">
+                        <i class="fas fa-folder folder-icon biology"></i>
+                        <div class="folder-info">
+                            <h4>Topper Notes</h4>
+                            <span>156 Resources</span>
+                        </div>
+                    </div>
+                    <div class="vault-folder glass-folder">
+                        <i class="fas fa-folder folder-icon chemistry"></i>
+                        <div class="folder-info">
+                            <h4>Mnemonics</h4>
+                            <span>84 Resources</span>
+                        </div>
+                    </div>
+                    <div class="vault-folder glass-folder">
+                        <i class="fas fa-folder folder-icon physics"></i>
+                        <div class="folder-info">
+                            <h4>Past Papers</h4>
+                            <span>210 Resources</span>
+                        </div>
+                    </div>
+                    <div class="vault-folder glass-folder">
+                        <i class="fas fa-folder folder-icon english"></i>
+                        <div class="folder-info">
+                            <h4>Strategic Plans</h4>
+                            <span>22 Resources</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medix Bookstore Section (V6 Hybrid) -->
+                <div class="bookstore-section">
+                    <div class="section-title">
+                        <h4><i class="fas fa-shopping-bag"></i> Medix Bookstore</h4>
+                        <p>Physical Revision Resources Delivered to Your Doorstep</p>
+                    </div>
+                    <div class="books-grid">
+                        <div class="book-card glass">
+                            <div class="sale-badge">Popular</div>
+                            <img src="https://via.placeholder.com/150x200" alt="MDCAT Booklet">
+                            <div class="book-info">
+                                <h5>MDCAT Last Minute Booklet</h5>
+                                <div class="price">PKR 1,500 <del>PKR 2,000</del></div>
+                                <button class="primary-btn sm-btn">Order Now</button>
+                            </div>
+                        </div>
+                        <div class="book-card glass">
+                            <div class="sale-badge">New</div>
+                            <img src="https://via.placeholder.com/150x200" alt="NUMS Booklet">
+                            <div class="book-info">
+                                <h5>NUMS Solved Guide</h5>
+                                <div class="price">PKR 1,200</div>
+                                <button class="primary-btn sm-btn">Order Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Test Sessions View -->
+            <section id="tests-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Examination Laboratory</h3>
+                </div>
+                <div class="card glass form-card">
+                    <div class="card-header">
+                        <h4>Create New Test</h4>
+                    </div>
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Test Name</label>
+                                <input type="text" placeholder="Enter test name...">
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <select>
+                                    <option>Select Subject</option>
+                                    <option>PTB Biology</option>
+                                    <option>FTB Chemistry</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Description</label>
+                                <textarea placeholder="Enter test description..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">Generate Test</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="test-sessions-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Manage Test Sessions</h3>
+                </div>
+                <div class="card glass form-card mb-4">
+                    <div class="card-header">
+                        <h4>Add testSession</h4>
+                    </div>
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group full-width"><label>Name</label><input type="text"></div>
+                        </div>
+                        <div class="form-actions"><button class="primary-btn">Add testSession</button></div>
+                    </form>
+                </div>
+                <div class="card glass table-card">
+                    <div class="table-responsive">
+                        <table class="reborn-table" id="sessions-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="subscriptions-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Subscription Management</h3>
+                </div>
+
+                <!-- Advanced Pricing UI (V6 Hybrid) -->
+                <div class="pricing-controls card glass mb-4">
+                    <div class="grid-2">
+                        <div class="control-group">
+                            <label>Choose Stream</label>
+                            <div class="stream-buttons">
+                                <button class="stream-btn active">MDCAT</button>
+                                <button class="stream-btn">NUMS</button>
+                                <button class="stream-btn">AKU</button>
+                                <button class="stream-btn">All-In-One</button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>Price Range (PKR)</label>
+                            <div class="range-container">
+                                <input type="range" min="0" max="30000" step="1000" value="15000" id="price-range">
+                                <div class="range-labels">
+                                    <span>0</span>
+                                    <span id="range-value">15,000+</span>
+                                    <span>30,000+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card glass form-card mb-4">
+                    <div class="card-header">
+                        <h4>Create Custom Subscription</h4>
+                    </div>
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Name</label><input type="text"></div>
+                            <div class="form-group"><label>Duration (Months)</label><input type="number"></div>
+                            <div class="form-group"><label>Price (PKR)</label><input type="number"></div>
+                        </div>
+                        <div class="form-actions"><button class="primary-btn">Define Plan</button></div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="manage-subscriptions-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Live Subscriptions</h3>
+                </div>
+                <div class="card glass table-card">
+                    <div class="table-responsive">
+                        <table class="reborn-table" id="manage-subs-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Plan</th>
+                                    <th>Expiry</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="test-results-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Performance Analytics</h3>
+                </div>
+                <div class="card glass table-card">
+                    <div class="table-responsive">
+                        <table class="reborn-table" id="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Test</th>
+                                    <th>Score</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="notifications-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>System Notifications</h3>
+                </div>
+                <div class="card glass announcement-card">
+                    <div class="announcement-list" id="full-notification-list"></div>
+                </div>
+            </section>
+
+            <!-- Student Dashboard (V7) -->
+            <section id="student-dashboard-view" class="content-view">
+                <div class="welcome-banner student-welcome">
+                    <div class="banner-content">
+                        <div class="banner-text">
+                            <h3>Welcome Back, Future Doctor!</h3>
+                            <p>You've completed 85% of your target prep for today. Keep it up!</p>
+                        </div>
+                        <div class="banner-image">
+                            <div class="mascot-wrapper">
+                                <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Bear.png"
+                                    alt="Mascot" width="120">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid std-grid-3">
+                    <div class="card glass std-card">
+                        <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                        <div class="card-data">
+                            <h4>Prep Attempts</h4>
+                            <span class="count">1,240</span>
+                        </div>
+                    </div>
+                    <div class="card glass std-card">
+                        <div class="card-icon"><i class="fas fa-magic"></i></div>
+                        <div class="card-data">
+                            <h4>Quiz Attempts</h4>
+                            <span class="count">45</span>
+                        </div>
+                    </div>
+                    <div class="card glass std-card">
+                        <div class="card-icon"><i class="fas fa-vial"></i></div>
+                        <div class="card-data">
+                            <h4>Test Attempts</h4>
+                            <span class="count">12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid mt-4">
+                    <div class="card glass table-card">
+                        <div class="card-header">
+                            <h4>Recent Test Activity</h4>
+                        </div>
+                        <table class="reborn-table">
+                            <thead>
+                                <tr>
+                                    <th>Test Name</th>
+                                    <th>Date</th>
+                                    <th>Score</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Bio Chapter 1 - Cell</strong></td>
+                                    <td>Oct 24, 2025</td>
+                                    <td><span class="badge badge-success">92%</span></td>
+                                    <td>Completed</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Quiz Builder (V7) -->
+            <section id="student-quiz-builder-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Custom Quiz Builder</h3>
+                </div>
+                <div class="card glass form-card">
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Quiz Name</label>
+                                <input type="text" placeholder="e.g. Morning Practice">
+                            </div>
+                            <div class="form-group">
+                                <label>MCQ Count</label>
+                                <input type="number" value="20">
+                            </div>
+                            <div class="form-group">
+                                <label>Duration (Minutes)</label>
+                                <input type="number" value="15">
+                            </div>
+                            <div class="form-group">
+                                <label>Select Category</label>
+                                <select>
+                                    <option>MDCAT Punjab</option>
+                                    <option>NUMS Federal</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <select>
+                                    <option>Biology</option>
+                                    <option>Chemistry</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="primary-btn" onclick="startTestSimulation()">Generate & Start
+                                Quiz</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Student Exam Mode (V7 Reconstruction) -->
+            <section id="student-exam-mode-view" class="content-view zen-mode">
+                <div class="exam-header glass">
+                    <div class="exam-title">
+                        <h3>MDCAT Biology - Cell Structure</h3>
+                        <span class="timer"><i class="fas fa-clock"></i> 14:59</span>
+                    </div>
+                    <button class="primary-btn danger-btn">Submit Test</button>
+                </div>
+
+                <div class="exam-body">
+                    <div class="question-container card glass">
+                        <div class="q-meta">Question 1 of 20</div>
+                        <div class="q-text">
+                            Which of the following organelle is involved in the synthesis of lipids and metabolism of
+                            carbohydrates?
+                        </div>
+                        <div class="options-grid">
+                            <div class="option-btn"><span>A</span> Rough Endoplasmic Reticulum</div>
+                            <div class="option-btn active"><span>B</span> Smooth Endoplasmic Reticulum</div>
+                            <div class="option-btn"><span>C</span> Golgi Apparatus</div>
+                            <div class="option-btn"><span>D</span> Lysosomes</div>
+                        </div>
+                        <div class="q-actions">
+                            <button class="round-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button class="primary-btn">Next Question <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="exam-sidebar">
+                        <div class="card glass pallet-card">
+                            <h4>Question Pallet</h4>
+                            <div class="pallet-grid">
+                                <span class="p-item active">1</span>
+                                <span class="p-item">2</span>
+                                <span class="p-item">3</span>
+                                <span class="p-item">4</span>
+                                <span class="p-item">5</span>
+                                <span class="p-item">6</span>
+                                <!-- ... truncated for brevity ... -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Stats (V7) -->
+            <section id="student-stats-view" class="content-view">
+                <div class="dashboard-grid">
+                    <div class="card glass">
+                        <h4>Attempt Summary</h4>
+                        <div class="chart-box">[Donut Chart: Prep 70% | Quiz 20% | Test 10%]</div>
+                    </div>
+                    <div class="card glass">
+                        <h4>Average Accuracy</h4>
+                        <div class="theta-content">
+                            <div class="prediction-main">
+                                <span class="percentile">88%</span>
+                                <span class="label">Overall Score</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card glass mt-4">
+                    <h4>Study Progress (Syllabus Coverage)</h4>
+                    <div class="progress-bar-stack">
+                        <div class="p-group">
+                            <label>Biology</label>
+                            <div class="p-bar-container">
+                                <div class="p-bar" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <div class="p-group">
+                            <label>Chemistry</label>
+                            <div class="p-bar-container">
+                                <div class="p-bar" style="width: 42%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Vault (V7) -->
+            <section id="student-vault-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>The Medix Vault</h3>
+                </div>
+                <div class="vault-grid">
+                    <div class="vault-folder bio-folder card glass">
+                        <div class="folder-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <h4>Study Schedules</h4>
+                        <span class="count">8 PDF Files</span>
+                    </div>
+                    <div class="vault-folder chem-folder card glass">
+                        <div class="folder-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4>Past Papers (Solved)</h4>
+                        <span class="count">15 Sets</span>
+                    </div>
+                    <div class="vault-folder phys-folder card glass">
+                        <div class="folder-icon"><i class="fas fa-star"></i></div>
+                        <h4>AFNS / AMC Resources</h4>
+                        <span class="count">4 Materials</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student My Test Sessions (V7) -->
+            <section id="student-test-sessions-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>My Test Sessions</h3>
+                </div>
+                <div class="dashboard-grid std-grid-3">
+                    <div class="card glass">
+                        <img src="https://via.placeholder.com/300x150" alt="Session"
+                            style="width: 100%; border-radius: 10px; margin-bottom: 15px;">
+                        <h4>Restart 3.0 (Freshers)</h4>
+                        <p class="text-dim">Access to 100+ tests and live discussions.</p>
+                        <button class="primary-btn mt-4" style="width: 100%;">View Session</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Results Detail (V7) -->
+            <section id="student-results-detail-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Performance Breakdown</h3>
+                </div>
+                <div class="dashboard-grid std-grid-3">
+                    <div class="card glass std-card">
+                        <div class="card-icon" style="background: rgba(22, 163, 74, 0.1); color: var(--primary);"><i
+                                class="fas fa-check-circle"></i></div>
+                        <div class="card-data">
+                            <h4>Correct</h4><span class="count">18</span>
+                        </div>
+                    </div>
+                    <div class="card glass std-card">
+                        <div class="card-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;"><i
+                                class="fas fa-times-circle"></i></div>
+                        <div class="card-data">
+                            <h4>Incorrect</h4><span class="count">2</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Profile View -->
+            <section id="profile-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Account Settings</h3>
+                </div>
+                <div class="card glass form-card">
+                    <div class="card-header">
+                        <h4>Admin Profile</h4>
+                    </div>
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" value="Admin User">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" value="admin@admin.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="text" value="0300-1234567">
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" value="Lahore">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Branding Studio (V8) -->
+            <section id="branding-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Branding Studio</h3>
+                    <span class="badge badge-premium">White-Label Control</span>
+                </div>
+
+                <div class="branding-grid">
+                    <!-- Color Palette Card -->
+                    <div class="card glass branding-card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-palette"></i> Color Palette</h4>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Primary Color</label>
+                                <div class="color-input-group">
+                                    <input type="color" id="brand-primary" value="#16a34a">
+                                    <input type="text" id="brand-primary-hex" value="#16a34a" class="hex-input">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Secondary Color</label>
+                                <div class="color-input-group">
+                                    <input type="color" id="brand-secondary" value="#ca8a04">
+                                    <input type="text" id="brand-secondary-hex" value="#ca8a04" class="hex-input">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Accent Color</label>
+                                <div class="color-input-group">
+                                    <input type="color" id="brand-accent" value="#0ea5e9">
+                                    <input type="text" id="brand-accent-hex" value="#0ea5e9" class="hex-input">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typography Card -->
+                    <div class="card glass branding-card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-font"></i> Typography</h4>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Primary Font Family</label>
+                                <select id="brand-font">
+                                    <option value="'Outfit', sans-serif">Outfit (Default)</option>
+                                    <option value="'Inter', sans-serif">Inter</option>
+                                    <option value="'Poppins', sans-serif">Poppins</option>
+                                    <option value="'Roboto', sans-serif">Roboto</option>
+                                    <option value="'Montserrat', sans-serif">Montserrat</option>
+                                    <option value="'Open Sans', sans-serif">Open Sans</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Font Preview</label>
+                                <p id="font-preview" style="font-size: 1.5rem; margin-top: 10px;">The quick brown fox
+                                    jumps over the lazy dog.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner Image Card -->
+                    <div class="card glass branding-card full-width-card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-image"></i> Dashboard Banner</h4>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Banner Image URL</label>
+                                <input type="url" id="brand-banner-url" placeholder="https://example.com/banner.png"
+                                    value="">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Banner Preview</label>
+                                <div id="banner-preview" class="banner-preview-box">
+                                    <span>No banner set. Enter URL above.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Icons Card -->
+                    <div class="card glass branding-card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-icons"></i> Icon Pack</h4>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Icon Library</label>
+                                <select id="brand-icons">
+                                    <option value="fontawesome">Font Awesome (Default)</option>
+                                    <option value="material-icons">Material Icons</option>
+                                    <option value="remix-icons">Remix Icons</option>
+                                </select>
+                                <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">Note:
+                                    Changing icon packs requires a reload and may need CDN updates.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portal Name Card -->
+                    <div class="card glass branding-card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-heading"></i> Portal Identity</h4>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Portal Name</label>
+                                <input type="text" id="brand-portal-name" value="Medix Portal">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Logo URL</label>
+                                <input type="url" id="brand-logo-url" placeholder="https://example.com/logo.png">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions mt-4">
+                    <button type="button" class="primary-btn" onclick="applyBranding()"><i class="fas fa-check"></i>
+                        Apply Changes</button>
+                    <button type="button" class="round-btn" onclick="resetBranding()" style="margin-left: 15px;"><i
+                            class="fas fa-undo"></i> Reset to Default</button>
+                </div>
+            </section>
+
+            <!-- Student Settings (V7) -->
+            <section id="student-settings-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Student Profile Settings</h3>
+                </div>
+                <div class="card glass form-card">
+                    <form class="reborn-form">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Full Name</label><input type="text" value="Test Student">
+                            </div>
+                            <div class="form-group"><label>Email</label><input type="email" value="test@medix.com">
+                            </div>
+                            <div class="form-group"><label>Phone</label><input type="text" value="0300-1234567"></div>
+                            <div class="form-group"><label>City</label><input type="text" value="Lahore"></div>
+                        </div>
+                        <div class="form-actions"><button type="submit" class="primary-btn">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Student Notifications (V7) -->
+            <section id="student-notifications-view" class="content-view">
+                <div class="view-header-row">
+                    <h3>Notifications</h3>
+                </div>
+                <div id="student-notif-list">
+                    <div class="announcement"><span class="date">Today</span>
+                        <p>Your Bio Quiz results are now available.</p>
+                    </div>
+                    <div class="announcement"><span class="date">Yesterday</span>
+                        <p>New past papers added to the Vault.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation for Mobile -->
+        <nav class="mobile-nav">
+            <div class="mobile-nav-item active" data-view="dashboard">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="mobile-nav-item" data-view="qbank">
+                <i class="fas fa-book"></i>
+            </div>
+            <div class="mobile-nav-item" data-view="tests">
+                <i class="fas fa-vial"></i>
+            </div>
+            <div class="mobile-nav-item" data-view="profile">
+                <i class="fas fa-user-cog"></i>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Global Search Modal (V6 Hybrid) -->
+    <div id="search-modal" class="modal">
+        <div class="modal-content glass">
+            <div class="search-header">
+                <input type="text" id="global-search-input" placeholder="Search MCQs, Books, Vault..." autofocus>
+                <button class="close-modal" onclick="closeSearch()">&times;</button>
+            </div>
+            <div class="search-tabs">
+                <button class="search-tab active">All</button>
+                <button class="search-tab">MCQs</button>
+                <button class="search-tab">Vault</button>
+                <button class="search-tab">Books</button>
+            </div>
+            <div class="search-results">
+                <div class="recent-searches">
+                    <span>Most Popular Searches:</span>
+                    <div class="tag-cloud">
+                        <span class="tag">Biology Ch 1</span>
+                        <span class="tag">Physics Numericals</span>
+                        <span class="tag">Logic Puzzles</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky CTAs (V6 Hybrid) -->
+    <div class="sticky-ctas">
+        <a href="https://wa.me/923061289229" class="cta-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>Talk to Counselor</span>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

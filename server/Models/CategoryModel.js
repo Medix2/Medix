@@ -27,7 +27,7 @@ const categorySchema = new mongoose.Schema({
     }],
     contentType: {
         type: String,
-        enum: ['MCQs', 'Study Material'],
+        enum: ['MCQs', 'Study Material' , 'Lectures'],
         required: true,
     },
 }, { timestamps: true });

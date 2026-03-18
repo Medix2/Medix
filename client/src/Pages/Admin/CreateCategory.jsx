@@ -6,6 +6,7 @@ import { FaRegTrashCan } from 'react-icons/fa6';
 import Modal from 'antd/es/modal/Modal';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
+const API_URL = process.env.REACT_APP_API_URL;
 
 const CreateCategory = () => {
     const [name, setName] = useState('');
@@ -56,7 +57,7 @@ const CreateCategory = () => {
     useEffect(() => {
         const fetchSubjects = async () => {
             try {
-                const { data } = await axios.get('http://localhost:5000/api/v1/subject/get-subject');
+                const { data } = await axios.get(`${API_URL}/api/v1/subject/get-subject`);
                 if (data.success) {
                     setSubjects(data.subject);
                 }
@@ -67,7 +68,7 @@ const CreateCategory = () => {
 
         const fetchChapters = async () => {
             try {
-                const { data } = await axios.get('http://localhost:5000/api/v1/chapter/get-chapters');
+                const { data } = await axios.get(`${API_URL}/api/v1/chapter/get-chapters`);
                 if (data.success) {
                     setChapters(data.chapters);
                 }
@@ -78,7 +79,7 @@ const CreateCategory = () => {
 
         const fetchTopics = async () => {
             try {
-                const { data } = await axios.get('http://localhost:5000/api/v1/topic/get-topics');
+                const { data } = await axios.get(`${API_URL}/api/v1/topic/get-topics`);
                 if (data.success) {
                     setTopics(data.topics);
                 }
@@ -127,7 +128,7 @@ const CreateCategory = () => {
     const handleCreateCategory = async (e) => {
         e.preventDefault();
         try {
-            const { data } = await axios.post('http://localhost:5000/api/v1/category/create-category', {
+            const { data } = await axios.post(`${API_URL}/api/v1/category/create-category`, {
                 name,
                 description,
                 contentType,
@@ -158,7 +159,7 @@ const CreateCategory = () => {
     // Get all Categories
     const getAllCategories = async () => {
         try {
-            const { data } = await axios.get('http://localhost:5000/api/v1/category/get-categories');
+            const { data } = await axios.get(`${API_URL}/api/v1/category/get-categories`);
             if (data?.success) {
                 setCategory(data.categories);
             }
@@ -172,7 +173,7 @@ const CreateCategory = () => {
     const handleDelete = async (id) => {
         try {
             const { data } = await axios.delete(
-                `http://localhost:5000/api/v1/category/delete-category/${id}`
+                `${API_URL}/api/v1/category/delete-category/${id}`
             );
             if (data.success) {
                 toast.success(`Category is deleted`);
@@ -188,7 +189,7 @@ const CreateCategory = () => {
     const handleUpdateCategory = async (e) => {
         e.preventDefault();
         try {
-            const { data } = await axios.put(`http://localhost:5000/api/v1/category/update-category/${selectedCategory._id}`, {
+            const { data } = await axios.put(`${API_URL}/api/v1/category/update-category/${selectedCategory._id}`, {
                 name: updateName,
                 description: updateDescription,
                 contentType: updateContentType,
@@ -259,6 +260,7 @@ const CreateCategory = () => {
                               <select value={contentType} onChange={(e) => setContentType(e.target.value)}>
                                   <option value={'MCQs'}>MCQs</option>
                                   <option value={'Study Material'}>Study Material</option>
+                                  <option value={'Lectures'}>Lectures</option>
                               </select>
                           </div>
                           <div className="FormFieldContainer2">
@@ -389,6 +391,7 @@ const CreateCategory = () => {
                                 <select value={updateContentType} onChange={(e) => setUpdateContentType(e.target.value)}>
                                     <option value={'MCQs'}>MCQs</option>
                                     <option value={'Study Material'}>Study Material</option>
+                                    <option value={'Lectures'}>Lectures</option>
                                 </select>
                             </div>
                             <div className="FormFieldContainer2">

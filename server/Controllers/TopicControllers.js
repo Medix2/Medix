@@ -6,7 +6,7 @@ const slugify = require("slugify");
 // Create Topic
 const createTopicController = async (req, res) => {
   try {
-    const { name, subject, chapter, mcqs , studyMaterial } = req.body;
+    const { name, subject, chapter, mcqs , studyMaterial , Lecture } = req.body;
 
     if (!name || !subject || !chapter) {
       return res.status(400).json({ message: "All fields are required" });
@@ -35,7 +35,8 @@ const createTopicController = async (req, res) => {
       subject,
       chapter,
       mcqs: mcqs || [],
-      studyMaterial:  studyMaterial || []
+      studyMaterial:  studyMaterial || [],
+      Lecture: Lecture || []
     }).save();
 
     res.status(201).json({
@@ -76,27 +77,27 @@ const updateTopicController = async (req, res) => {
   }
 };
 
-// Get All Topics
+// Get All Topics (optimized — no MCQ population, returns counts only)
 const getAllTopicsController = async (req, res) => {
   try {
     const topics = await Topic.find()
       .populate("subject", "name") 
       .populate("chapter", "name")
-      .populate({
-        path: "mcqs", 
-        model: "MCQ",
-        select: "questionText options answer explanation", 
-    })
-    .populate({
-      path: "studyMaterial", 
-      model: "StudyMaterial",
-      select: "title description subject chapter topic file_url", 
-  });
+      .select("name slug subject chapter mcqs studyMaterial Lecture")
+      .lean();
+
+    // Add counts instead of full populated arrays
+    const optimizedTopics = topics.map(topic => ({
+      ...topic,
+      mcqCount: topic.mcqs ? topic.mcqs.length : 0,
+      studyMaterialCount: topic.studyMaterial ? topic.studyMaterial.length : 0,
+      lectureCount: topic.Lecture ? topic.Lecture.length : 0,
+    }));
 
     res.status(200).json({
       success: true,
       message: "List of all topics",
-      topics,
+      topics: optimizedTopics,
     });
   } catch (error) {
     console.error(error);
@@ -110,7 +111,7 @@ const getSingleTopicController = async (req, res) => {
       const { slug } = req.params; 
       const topic = await Topic.findOne({ slug: slug }) 
           .populate("subject", "name")
-          .populate("chapter", "name");
+          .populate("chapter", "name")
 
       if (!topic) {
           return res.status(404).json({ message: "Topic with this slug not found" }); 

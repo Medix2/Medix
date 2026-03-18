@@ -27,6 +27,9 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    promo: {
+        type: String,
+    },
     role: {
         type: Number,
         default: 0,
@@ -57,6 +60,28 @@ const userSchema = new mongoose.Schema({
             default: true,
         }
     }],
+    photo: {
+        type: String, // URL to the uploaded image
+    },
+    streak: {
+        type: Number,
+        default: 0,
+    },
+    lastActiveDate: {
+        type: String, // Format: YYYY-MM-DD
+    },
+    goals: [{
+        type: String,
+        enum: ['MDCAT', 'NUMS', 'ARMY TESTS', 'OTHERS']
+    }],
+    dreamColleges: [{
+        type: String,
+        trim: true
+    }],
+    hasCompletedGoalSetup: {
+        type: Boolean,
+        default: false
+    }
 });
 
 module.exports = mongoose.model("users", userSchema);
